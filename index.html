@@ -618,11 +618,17 @@ body.hd-rep .charts .chart-box{height:280px}
 #present .gs{background:#fff;color:var(--ink);border-radius:30px;padding:2vh 1.6vw}
 #present .drow{cursor:default;font-size:clamp(15px,1.35vw,26px);padding:.9vh 1vw;grid-template-columns:minmax(120px,15vw) 1fr auto}#present .drow:hover{background:none}
 #present .dt{width:clamp(16px,1.6vw,30px);height:clamp(16px,1.6vw,30px)}
+.pvl{display:grid;gap:14px}.pvl .switch{align-items:flex-start}.pvl .switch i{flex:none;margin-top:2px}.pvl small{display:block;color:var(--ink-2);font-weight:400;line-height:1.5}.pvl b{font-weight:600}.pvl .sub2{margin:-4px 0 4px 62px}.pvl input:disabled~*{opacity:.5}
+.switch input:focus-visible + i{outline:3px solid var(--a);outline-offset:3px}
+#present .bd.two{grid-template-columns:1fr 1fr;align-items:start;align-content:center}#present h2{margin:0 0 12px;font-weight:700;font-size:clamp(20px,2vw,36px)}
+.pvb>div{display:grid;grid-template-columns:minmax(130px,15vw) 1fr auto;gap:16px;align-items:center;font-size:clamp(15px,1.5vw,28px);padding:1.4vh 1vw;font-weight:500}.pvb i{height:clamp(16px,2.6vh,30px);border-radius:15px;background:var(--bg);overflow:hidden}.pvb u{display:block;height:100%;border-radius:15px}.pvb b{font-family:'Kanit';white-space:nowrap}
+.pvt{flex:1 1 auto}.pvt>div{display:flex;gap:1.4vw;align-items:flex-start;padding:1.2vh 1vw}.pvt>div>b{font-family:'Kanit';font-weight:700;font-size:clamp(16px,1.5vw,28px);line-height:1.5;min-width:1.6em}.pvt p{margin:0;font-weight:600;font-size:clamp(17px,1.7vw,32px);line-height:1.5}.pvt small{display:block;font-weight:400;font-size:.78em}
+.pvf{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.pvn{display:flex;align-items:center;gap:14px;font-family:'Kanit';font-weight:600;font-size:18px}.pvn .hbtn{font-size:20px;padding:8px 18px}.pvn .hbtn:disabled{opacity:.4;cursor:default}
 .uisw{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .uisw label{display:block;border:2.5px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer;line-height:1.5;font-weight:400}
 .uisw label b{display:block;font-weight:600;font-size:17px}.uisw input{position:absolute;opacity:0}
 .uisw label:has(input:checked){border-color:var(--header);box-shadow:4px 4px 0 var(--a)}.uisw label:focus-within{outline:3px solid var(--a);outline-offset:3px}
-@media (max-width:1000px){#pathWrap,body.hd-rep #dotsWrap{grid-template-columns:minmax(0,1fr)}#present .bd{grid-template-columns:1fr}}
+@media (max-width:1000px){#pathWrap,body.hd-rep #dotsWrap{grid-template-columns:minmax(0,1fr)}#present .bd,#present .bd.two{grid-template-columns:1fr}}
 @media (max-width:720px){
   .road{height:210px}.stn{width:104px;font-size:14px;transform:translate(-50%,-27px);gap:5px}.stn .bx{width:54px;height:54px;border-radius:18px}.stn .ic{width:26px;height:26px}
   .pin{width:28px;height:34px;transform:translate(-50%,-66px)}.flag{width:38px;height:42px;transform:translate(14px,-64px)}
@@ -2053,13 +2059,42 @@ async function downloadXls(b){
     const q=v=>'"'+String(v==null?'':v).replace(/^([=+\-@])/,"'$1").replace(/"/g,'""')+'"', u=URL.createObjectURL(new Blob(['\ufeff'+xlsRows().map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'})), l=document.createElement('a'); l.href=u;l.download=fn+'.csv';l.click();setTimeout(()=>URL.revokeObjectURL(u),5000); toast('ดาวน์โหลดเป็นไฟล์ CSV แล้ว เปิดด้วย Excel ได้'); }
   b.disabled=false; b.innerHTML=o;
 }
-/* ---------- โหมดนำเสนอ (ไม่แสดงรายชื่อครู) ---------- */
-function present(){ const d=document.createElement('div'); d.id='present'; document.body.appendChild(d); document.body.style.overflow='hidden'; drawPresent(repStats()); try{const p=d.requestFullscreen&&d.requestFullscreen(); if(p&&p.catch) p.catch(()=>{});}catch(e){} }
-function presentOff(){ const d=$('present'); if(!d) return; d.remove(); document.body.style.overflow=''; if(document.fullscreenElement) document.exitFullscreen(); }
-function drawPresent(X){
-  const know=X.Ro.length||+S.settings.totalTeachers, pct=know&&X.tot?Math.round(X.n/X.tot*100):0;
-  $('present').innerHTML='<button class="hbtn x" onclick="presentOff()">✕ ปิด</button><h1>ประเด็นท้าทาย PA ปีงบประมาณ '+esc(S.settings.fiscalYear||'')+'</h1><div class="bd"><div><div class="num">'+X.n+'</div><div class="of">'+(know?'จาก '+X.tot+' คน ส่งแล้ว ร้อยละ '+pct:'คน ส่งประเด็นแล้ว')+'</div>'+(know?'<div class="bar"><i style="width:'+pct+'%"></i></div>':'')+(evInUse()?'<div class="of">ส่งหลักฐานแล้ว '+X.ev+' คน</div>':'')+'</div><div class="gs">'+dotLegend(X)+dotRows(X,null)+'</div></div><div>ข้อมูลล่าสุด '+thDate(S.lastFetch)+' · อัปเดตอัตโนมัติ</div>';
+/* ---------- โหมดนำเสนอ: เลือกหน้าที่จะแสดงได้ (ไม่แสดงชื่อครูที่ยังไม่ส่ง) ---------- */
+const PV=[['sum','ภาพรวมการส่ง','จำนวนที่ส่งแล้วและจุดรายคนแยกตามกลุ่มสาระฯ'],['lv','วิทยฐานะและระดับที่คาดหวัง','จำนวนครูในแต่ละวิทยฐานะและแต่ละระดับ'],['tt','ชื่อประเด็นท้าทาย','แสดงทีละกลุ่มสาระฯ'],['ev','ความคืบหน้าหลักฐาน','จำนวนครูที่เพิ่มแล้วในแต่ละหัวข้อ']];
+function pvGet(){ try{const x=JSON.parse(store('pa2570_pv')||'null'); if(x&&x.on) return x;}catch(e){} return {on:['sum'],names:false}; }
+function present(){
+  const P=pvGet(), u=evInUse();
+  openModal('<h3>🖥️ เลือกหน้าที่จะนำเสนอ</h3><p class="sub">ทุกหน้าไม่แสดงชื่อครูที่ยังไม่ส่ง</p><div class="pvl">'+PV.map(p=>{const off=p[0]==='ev'&&!u;return '<label class="switch"><input type="checkbox" class="pv-ck" value="'+p[0]+'" '+(P.on.indexOf(p[0])>=0&&!off?'checked':'')+(off?' disabled':'')+'><i></i><span><b>'+p[1]+'</b><small>'+(off?'ใช้ได้เมื่อเปิดรับหลักฐานแล้ว':p[2])+'</small></span></label>'+
+    (p[0]==='tt'?'<label class="switch sub2"><input type="checkbox" id="pvNames" '+(P.names?'checked':'')+'><i></i><span>แสดงชื่อครูคู่กับประเด็น</span></label>':'');}).join('')+
+    '</div><p class="sub" style="margin:12px 0 0">เปลี่ยนหน้าด้วยปุ่มลูกศรบนแป้นพิมพ์ รีโมตนำเสนอ หรือปุ่มบนจอ</p><div class="mact"><button class="btn btn-sec" onclick="closeModal()">ยกเลิก</button><button class="btn btn-pri" onclick="pvStart()">เริ่มนำเสนอ</button></div>');
 }
+function pvStart(){
+  const on=[...document.querySelectorAll('.pv-ck:checked')].map(x=>x.value); if(!on.length){ toast('กรุณาเลือกอย่างน้อย 1 หน้า',true); return; }
+  S.pv={on:on,names:$('pvNames').checked}; S.pvI=0; store('pa2570_pv',JSON.stringify(S.pv)); closeModal();
+  const d=document.createElement('div'); d.id='present'; document.body.appendChild(d); document.body.style.overflow='hidden'; drawPresent(repStats());
+  try{const p=d.requestFullscreen&&d.requestFullscreen(); if(p&&p.catch) p.catch(()=>{});}catch(e){}
+}
+function presentOff(){ const d=$('present'); if(!d) return; d.remove(); document.body.style.overflow=''; if(document.fullscreenElement) document.exitFullscreen(); }
+function pvPages(X){
+  const out=[], fy=esc(S.settings.fiscalYear||''), R=S.records, know=X.Ro.length||+S.settings.totalTeachers, pct=know&&X.tot?Math.round(X.n/X.tot*100):0;
+  const bars=(rows,mx)=>'<div class="gs pvb">'+rows.map(r=>'<div><span>'+r[0]+'</span><i><u style="width:'+(mx?r[1]/mx*100:0)+'%;background:'+r[2]+'"></u></i><b>'+r[1]+' คน</b></div>').join('')+'</div>';
+  S.pv.on.forEach(k=>{
+    if(k==='sum') out.push(['ประเด็นท้าทาย PA ปีงบประมาณ '+fy,'<div class="bd"><div><div class="num">'+X.n+'</div><div class="of">'+(know?'จาก '+X.tot+' คน ส่งแล้ว ร้อยละ '+pct:'คน ส่งประเด็นแล้ว')+'</div>'+(know?'<div class="bar"><i style="width:'+pct+'%"></i></div>':'')+(evInUse()?'<div class="of">ส่งหลักฐานแล้ว '+X.ev+' คน</div>':'')+'</div><div class="gs">'+dotLegend(X)+dotRows(X,null)+'</div></div>']);
+    if(k==='lv'){ const T=S.T, a=[['ครูผู้ช่วย',R.filter(isAssistRec).length,T.header]].concat(S.options.standings.map((x,i)=>[esc(x),R.filter(r=>r.standing===x&&!isAssistRec(r)).length,[T.a,T.b,T.header,T.a][i%4]])), b=S.options.levels.map((x,i)=>[esc(x),R.filter(r=>r.level===x).length,[T.a,T.b,T.header,T.a][i%4]]);
+      out.push(['วิทยฐานะและระดับการปฏิบัติที่คาดหวัง','<div class="bd two"><div><h2>วิทยฐานะ</h2>'+bars(a,X.n)+'</div><div><h2>ระดับที่คาดหวัง</h2>'+bars(b,X.n)+'</div></div>']); }
+    if(k==='tt') X.G.forEach(g=>{ const L=sortedRecords(g.has.concat(g.no)), pg=[]; let c=99;
+      L.forEach(r=>{const w=.55+Math.ceil(r.title.length/88)+(S.pv.names?.85:0); if(c+w>15.5){pg.push([]);c=0;} pg[pg.length-1].push(r); c+=w;}); let n=0;
+      pg.forEach((p,i)=>out.push(['กลุ่มสาระการเรียนรู้'+esc(g.g)+(pg.length>1?' ('+(i+1)+'/'+pg.length+')':''),'<div class="gs pvt" style="border-top:14px solid '+gColor(p[0].group)+'">'+p.map(r=>'<div><b>'+(++n)+'</b><p>'+esc(r.title)+(S.pv.names?'<small>'+esc(fullName(r))+'</small>':'')+'</p></div>').join('')+'</div>'])); });
+    if(k==='ev'){ const E=S.evidence||{}, C=[S.T.header,S.T.a,S.T.b,S.T.header]; out.push(['ความคืบหน้าหลักฐานผลการดำเนินงาน','<div class="bd"><div><div class="num">'+X.full+'</div><div class="of">คน เพิ่มหลักฐานครบ 4 หัวข้อ<br>จากผู้ส่งประเด็น '+X.n+' คน</div></div>'+bars(EV_DEF.map((d,i)=>[EV_SHORT[d.k],R.filter(r=>evDone(E[r.id],d.k)).length,C[i]]),X.n)+'</div>']); }
+  });
+  return out.length?out:[['ประเด็นท้าทาย PA ปีงบประมาณ '+fy,'<div class="bd"><div class="of">ยังไม่มีข้อมูลสำหรับหน้าที่เลือก</div></div>']];
+}
+function drawPresent(X){
+  const P=pvPages(X), n=P.length; S.pvI=Math.max(0,Math.min(n-1,S.pvI||0)); const p=P[S.pvI];
+  $('present').innerHTML='<button class="hbtn x" onclick="presentOff()">✕ ปิด</button><h1>'+p[0]+'</h1>'+p[1]+'<div class="pvf"><span>ข้อมูลล่าสุด '+thDate(S.lastFetch)+' · อัปเดตอัตโนมัติ</span>'+(n>1?'<span class="pvn"><button class="hbtn" aria-label="หน้าก่อนหน้า" onclick="pvGo(-1)"'+(S.pvI?'':' disabled')+'>←</button>'+(S.pvI+1)+' / '+n+'<button class="hbtn" aria-label="หน้าถัดไป" onclick="pvGo(1)"'+(S.pvI<n-1?'':' disabled')+'>→</button></span>':'')+'</div>';
+}
+function pvGo(d){ S.pvI=(S.pvI||0)+d; $('present').scrollTop=0; drawPresent(repStats()); }
+document.addEventListener('keydown',e=>{ if(!$('present')) return; const k={ArrowRight:1,PageDown:1,' ':1,ArrowLeft:-1,PageUp:-1}[e.key]; if(k){ e.preventDefault(); pvGo(k); } });
 document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement) presentOff(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') presentOff(); });
 /* ---------- ตั้งค่า: รายชื่อครู ---------- */

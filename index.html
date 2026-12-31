@@ -828,29 +828,40 @@ body.hd-new #pathHero{display:block;position:relative;z-index:2}
 #present .pvh .tile.logo img{width:calc(var(--u)*5.8);height:calc(var(--u)*5.8);min-width:0;min-height:0;object-fit:contain;display:block}
 @media (max-width:900px) and (orientation:portrait){#present .pvh .tile.logo{width:56px;height:56px}#present .pvh .tile.logo img{width:46px;height:46px}}
 
-/* ---------- โหมดนำเสนอ: แถบหัวสีขาว + แถบท้ายกรอบทอง ---------- */
-#present{gap:calc(var(--u)*1.2)}
+/* ---------- โหมดนำเสนอ: แถบหัวและท้ายสีน้ำเงินเข้ม คาดเส้นสี ---------- */
+body #present{gap:calc(var(--u)*1.1)}
 .pvbody{z-index:1}
-#present .pvh{margin:calc(var(--u)*-2.2) calc(var(--u)*-3) 0;padding:calc(var(--u)*1.3) 140px calc(var(--u)*1.3) calc(var(--u)*3);background:#fff;border-bottom:calc(var(--u)*.7) solid var(--a);box-shadow:0 calc(var(--u)*.6) 0 rgba(0,0,0,.18);z-index:2}
-#present .pvh h1{color:#2b3578}#present .pvh small,#present .pvh .cnt2{color:#5b6170}
-#present .pvh .tile{background:#2b3578;color:#fff;box-shadow:none}
-#present .pvh .tile.logo{background:#fff}
-#present .pvh.box h1,#present .pvh.box small{color:#fff}
-#present .pvh.box .tile{background:#fff;color:var(--g)}
-#present .x{border:2px solid #2b3578}
-#present .pvf{background:linear-gradient(135deg,#fff 55%,#fff1c9);color:#1f2430;border:3px solid #ffd43b;border-radius:calc(var(--u)*2.2);padding:calc(var(--u)*.7) calc(var(--u)*1.8);box-shadow:calc(var(--u)*.55) calc(var(--u)*.6) 0 rgba(0,0,0,.28);z-index:2}
-.pvpips{color:#5f3dc4}
-#present .pvb{border-color:#1f2430;box-shadow:none}
-#present .pvb:disabled{background:#e6e3da;color:#8a8f9e;border-color:#c9c5ba;opacity:1}
+body #present .pvh{margin:calc(var(--u)*-2.2) calc(var(--u)*-3) 0;padding:calc(var(--u)*.9) 120px;justify-content:center;background:#1f2553;border-bottom:calc(var(--u)*.45) solid var(--a);z-index:2}
+body #present .pvh h1{color:#fff;font-size:calc(var(--u)*2.6*var(--k,1));line-height:1.3}
+body #present .pvh small{color:#ffd43b;font-size:calc(var(--u)*1.2)}
+body #present .pvh .cnt2{color:#fff}
+body #present .pvh .tile,body #present .pvh .tile.logo{width:calc(var(--u)*4.4);height:calc(var(--u)*4.4);box-shadow:none}
+body #present .pvh .tile.logo img{width:calc(var(--u)*3.8);height:calc(var(--u)*3.8)}
+body #present .pvh.box h1{color:#fff;font-size:calc(var(--u)*2.4*var(--k,1))}
+body #present .pvh.box small{color:#fff}
+body #present .pvh.box .tile{width:calc(var(--u)*3.6);height:calc(var(--u)*3.6);background:#fff;color:var(--g)}
+body #present .x{top:calc(var(--u)*1.6);font-size:13px;padding:5px 14px}
+body #present .pvf{margin:0 calc(var(--u)*-3) calc(var(--u)*-2.2);padding:calc(var(--u)*.55) calc(var(--u)*3);background:#1f2553;color:#fff;border-top:calc(var(--u)*.3) solid var(--a);z-index:2;min-height:0;gap:calc(var(--u)*1);font-size:max(11px,calc(var(--u)*.85))}
+body #present .pvf .cred{flex-direction:row;flex-wrap:wrap;justify-content:center;column-gap:1.2em;max-width:44vw;font-size:max(11px,calc(var(--u)*.95));line-height:1.55}
+body #present .pvpips{color:#fff}
+body #present .pvn{font-size:max(14px,calc(var(--u)*1.2));gap:8px}
+body #present .pvb{width:max(40px,calc(var(--u)*2.8));height:max(40px,calc(var(--u)*2.8));border-width:2px;border-color:transparent;box-shadow:none}
+body #present .pvb:disabled{background:rgba(255,255,255,.2);color:#fff;border-color:transparent;opacity:1}
 @media (max-width:900px) and (orientation:portrait){
-  #present .pvh{margin:-4.4vw -6vw 0;padding:56px 16px 14px}
-  #present .pvf{padding:14px;border-radius:22px}
-  #present .x{top:10px;right:10px}
+  body #present .pvh{margin:-4.4vw -6vw 0;padding:46px 14px 10px}
+  body #present .x{top:8px;right:10px}
+  body #present .pvh .tile,body #present .pvh .tile.logo{width:42px;height:42px}
+  body #present .pvh .tile.logo img{width:36px;height:36px}
+  body #present .pvf{margin:0 -6vw -4.4vw;padding:12px 14px;gap:8px}
+  body #present .pvf .cred{max-width:none;font-size:11px}
+  body #present .pvf .upd{font-size:11px}
+  body #present .pvn{gap:14px;font-size:17px}
+  body #present .pvb{width:46px;height:46px}
 }
 
-/* ---------- ส่วนท้ายของหน้าระบบ: แยกเป็นกรอบเดียวกับสไลด์ ---------- */
+/* ---------- ส่วนท้ายของหน้าระบบ: แถบน้ำเงินเข้ม ล้อกับสไลด์ ---------- */
 @media screen{
-  body.ui-path #footer{width:min(1240px,calc(100% - 28px));margin:26px auto 22px;padding:14px 18px;background:linear-gradient(135deg,#fff 55%,#fff1c9);border:3px solid #ffd43b;border-radius:28px;box-shadow:5px 6px 0 rgba(0,0,0,.16);color:#1f2430;font-weight:500}
+  body.ui-path #footer{margin:30px 0 0;padding:16px 16px 18px;background:#1f2553;border-top:5px solid var(--a);box-shadow:0 50vh 0 50vh #1f2553;color:#fff;font-weight:500}
 }
 /* หน้าใส่รหัสรายงาน: แท็บอยู่กลาง ตรงกับการ์ดรหัสผ่าน */
 body.ui-path:not(.hd-rep) .tabs-wrap.rep .tabs-in{text-align:center}
@@ -2343,7 +2354,7 @@ function pvPages(X){
   const v=(n,sm)=>'<span class="pc" data-n="'+n+'">'+n+'</span><small>'+sm+'</small>';
   S.pv.on.forEach(k=>{
     if(k==='sum'){
-      const u=evInUse(), mx=Math.max(1,...X.G.map(g=>g.has.length+g.no.length+g.miss.length)), ds=Math.max(1.5,Math.min(2.9,30.5/mx-.38)).toFixed(2); let q=0;
+      const u=evInUse(), mx=Math.max(1,...X.G.map(g=>g.has.length+g.no.length+g.miss.length)), ds=Math.max(1.5,Math.min(2.9,27/mx-.4)).toFixed(2); let q=0;
       const d=(c,ic)=>'<i class="pd '+c+'" style="--i:'+(q++)+'">'+li(ic)+'</i>';
       out.push({ic:'flag',logo:true,t:'<span class="nw">ประเด็นท้าทาย PA</span> <span class="nw">ปีงบประมาณ '+fy+'</span>',sub:esc(S.settings.schoolName||''),deco:['target','rocket','bulb'],h:'<div class="two"><div class="an"><div class="num">'+v(X.n,'คน')+'</div><div class="of">'+(know?'ส่งแล้ว จากครูทั้งหมด '+X.tot+' คน':'ส่งประเด็นท้าทายแล้ว')+'</div>'+
         (know?'<div class="pvroad"><i style="width:'+pct+'%"></i><b style="left:'+Math.max(9,Math.min(91,pct))+'%">ร้อยละ '+pct+'</b></div>':'')+(u?'<div class="pvchip">'+li('fchk')+'ส่งหลักฐานแล้ว '+X.ev+' คน</div>':'')+'</div>'+

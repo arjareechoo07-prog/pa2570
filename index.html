@@ -747,6 +747,58 @@ body.hd-rep #mixWrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1
 #present.enter .tr i,#present.enter .pvroad i{animation:pvgrow 1.1s cubic-bezier(.2,.8,.2,1) .3s both}
 @media (prefers-reduced-motion:reduce){#present *,#present.enter *{animation:none!important}}
 @media (max-width:900px) and (orientation:portrait){#present{--u:2vw;overflow:auto}#present>*{flex-shrink:0}.pvbody{flex:none}.pvf1 .ls{gap:calc(var(--u)*1.6);padding-top:calc(var(--u)*1.6);padding-bottom:calc(var(--u)*1.6)}#present .two,.pvlv,.tts,.evs{grid-template-columns:1fr}.pvlv{height:auto}.pvr{grid-template-columns:calc(var(--u)*3.1) 1fr auto}.pvr .ds{grid-column:1/-1;grid-row:2}.pvpips{display:none}.pvn{white-space:nowrap}.pvf2 .ls{min-height:calc(var(--u)*30)}.pvh{flex-wrap:wrap;gap:calc(var(--u)*1.2);padding:46px 0 0}#present .x{top:12px;right:12px}.pvh .hb{width:100%}.pvh .ht{flex:1}#present h1{font-size:calc(var(--u)*3.6*var(--k,1))}#present .pvh.box h1{font-size:calc(var(--u)*3.4*var(--k,1))}.pvh.box small{font-size:calc(var(--u)*1.7)}.pvh .cnt2{font-size:calc(var(--u)*1.9)}.pvh.box .hb{padding-right:calc(var(--u)*1.2)}.ttc p{font-size:calc(var(--u)*2.1)}.ttc .mt{font-size:calc(var(--u)*1.7)}.pvr .gn{font-size:calc(var(--u)*1.9)}.pvr .gc{font-size:calc(var(--u)*1.7)}}
+
+/* ---------- หัวหน้าของครู: คำทักทายและความคืบหน้า ---------- */
+.ph-greet{min-width:0}
+.ph-hi{display:flex;align-items:center;gap:14px;margin:0 0 10px;font-family:'Kanit';font-weight:800;font-size:clamp(32px,4.4vw,64px);line-height:1.3;color:#fff}
+.ph-hi .wave{flex:none;display:grid;place-items:center;width:1.45em;height:1.45em;border-radius:50%;background:#fff;font-size:.82em;line-height:1;box-shadow:0 0 0 6px rgba(255,255,255,.22),5px 6px 0 rgba(0,0,0,.22);transform-origin:70% 80%;animation:pwave 2.2s ease-in-out infinite}
+.ph-hi .tx{min-width:0;text-shadow:3px 3px 0 rgba(0,0,0,.28)}
+.ph-hi .s{color:#fff}
+.ph-hi b{display:inline-block;color:#ffd43b;font-weight:800;text-shadow:3px 3px 0 #c2255c,6px 6px 0 rgba(0,0,0,.22);overflow-wrap:anywhere}
+@keyframes pwave{0%,55%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-10deg)}}
+#pathHero h1{display:inline-flex;align-items:center;gap:.4em;font-size:clamp(19px,1.9vw,28px);line-height:1.4;background:#fff;color:#1f2430;border-radius:99px;padding:.2em 1em;box-shadow:4px 4px 0 rgba(0,0,0,.22)}
+.hdr.light .ph-hi,.hdr.light .ph-hi .s{color:#1f2430}.hdr.light .ph-hi .tx{text-shadow:none}.hdr.light .ph-hi b{color:#a3185a;text-shadow:none;background:#fff;border-radius:99px;padding:0 .45em;box-shadow:5px 5px 0 rgba(0,0,0,.2)}
+.ph-next{position:relative;gap:16px;background:linear-gradient(135deg,#fff 55%,#fff1c9);color:#1f2430;border:3px solid #ffd43b;border-radius:28px;padding:12px 26px 12px 14px;box-shadow:6px 7px 0 rgba(0,0,0,.22)}
+.pring{position:relative;flex:none;width:92px;height:92px;display:grid;place-items:center}
+.pring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.pring circle{fill:none;stroke:#e6e3da;stroke-width:12;stroke-linecap:round}.pring circle.on{stroke:#e8590c}
+.ph-next .pring b{font-family:'Kanit';font-weight:800;font-size:30px;line-height:1;color:#1f2430}.pring b small{font-size:.55em;color:#6b7390}
+.ph-next .nx{display:flex;flex-direction:column;gap:6px;min-width:0;font-family:'Kanit'}
+.nx .k{font-weight:600;font-size:17px;color:#5f3dc4;line-height:1.4}
+.nx .v{display:flex;align-items:center;flex-wrap:wrap;gap:8px;line-height:1.35}
+.nx .v em{font-style:normal;font-weight:600;font-size:14px;background:#c2255c;color:#fff;border-radius:99px;padding:.1em .8em}
+.nx .v b{font-weight:700;font-size:22px;color:#1f2430}
+.ph-next.full{border-color:#37b24d}.ph-next.full .pring circle.on{stroke:#2b8a3e}
+@media (max-width:700px){
+  .ph-greet{width:100%;text-align:center}
+  .ph-hi{justify-content:center;gap:10px;font-size:clamp(28px,9vw,44px)}
+  .ph-next{padding:10px 14px 10px 10px;border-radius:24px}
+  .pring{width:76px;height:76px}.ph-next .pring b{font-size:25px}
+  .nx .k{font-size:15px}.nx .v b{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){.ph-hi .wave{animation:none}}
+
+/* ---------- โหมดนำเสนอ: เครดิตด้านล่างและปุ่มเลื่อนหน้า ---------- */
+#present .pvf{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:'upd cred ctl';align-items:center;gap:calc(var(--u)*1.4);font-size:max(12px,calc(var(--u)*1.1))}
+.pvf .upd{grid-area:upd}
+.pvf .cred{grid-area:cred;display:flex;flex-direction:column;align-items:center;text-align:center;font-family:'Kanit';font-weight:500;font-size:max(13px,calc(var(--u)*1.2));line-height:1.6;max-width:46vw}
+.pvctl{grid-area:ctl;justify-self:end;display:flex;align-items:center;gap:16px}
+#present .pvn{gap:12px;font-size:max(18px,calc(var(--u)*1.7))}
+.pvn b{min-width:3.6em;text-align:center;white-space:nowrap;font-weight:700}
+#present .pvb{flex:none;width:max(54px,calc(var(--u)*4.4));height:max(54px,calc(var(--u)*4.4));border-radius:50%;border:3px solid #fff;background:#ffd43b;color:#1f2430;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:4px 4px 0 rgba(0,0,0,.3)}
+#present .pvb svg{width:64%;height:64%;stroke-width:3.5}
+#present .pvb:hover:not(:disabled){transform:scale(1.08)}
+#present .pvb:focus-visible{outline:4px solid #fff;outline-offset:3px}
+#present .pvb:disabled{background:rgba(255,255,255,.28);color:inherit;box-shadow:none;cursor:default;opacity:.75}
+#present.light .pvb{border-color:#1f2430}
+@media (max-width:1100px){#present .pvf{grid-template-columns:1fr auto;grid-template-areas:'cred cred' 'upd ctl'}.pvf .cred{max-width:none}}
+@media (max-width:900px) and (orientation:portrait){
+  #present .pvf{grid-template-columns:1fr;grid-template-areas:'ctl' 'upd' 'cred';justify-items:center;text-align:center;gap:12px;padding-bottom:8px}
+  .pvctl{justify-self:center;flex-direction:column;gap:10px}
+  #present .pvn{gap:22px;font-size:22px}#present .pvb{width:64px;height:64px}
+  .pvf .cred{border-top:1px solid rgba(127,127,127,.45);padding-top:10px;width:100%}
+}
+@media (max-height:500px) and (orientation:landscape){.pvf .upd{display:none}#present .pvf{grid-template-columns:1fr auto;grid-template-areas:'cred ctl'}#present .pvb{width:44px;height:44px}.pvf .cred{font-size:11px;line-height:1.4}.pvctl .pvpips{display:none}}
 </style>
 </head>
 <body>
@@ -1934,12 +1986,13 @@ function pathInfo(){
 }
 function renderPath(){
   const r=S.editRec, I=pathInfo(), at=S.pathAt!=null?S.pathAt:(I.n===4?2:I.n>0?1:0);
-  const names=['ส่งประเด็น','เพิ่มหลักฐาน','สำเร็จ'], ics=['pen','up','star'], X=[13,50,87], Y=[226,150,76];
+  const first=String(r.name||'').trim().split(/\s+/)[0], names=['ส่งประเด็น','เพิ่มหลักฐาน','สำเร็จ'], ics=['pen','up','star'], X=[13,50,87], Y=[226,150,76];
   const next=I.n===4?'ครบทุกช่วงแล้ว':I.open||!I.loaded?'เพิ่มหลักฐาน':(I.msg==='ยังไม่เปิดให้เพิ่มข้อมูลส่วนนี้'?'รอเปิดรับหลักฐาน':'ปิดรับหลักฐานแล้ว');
   const full='M154 226C330 226 400 150 592 150S880 76 1030 76', half='M154 226C330 226 400 150 592 150';
   $('pathHero').innerHTML='<svg class="hill" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V60c160-34 260 34 420 0s240 20 400-20 260 20 380-30v110z" fill="var(--shade)" opacity=".55"/></svg>'+
-    '<div class="wrap"><div class="ph-in"><div class="ph-top"><div><p class="ph-hi">สวัสดีค่ะ คุณครู'+esc(r.name)+'</p><h1>เส้นทาง PA ของฉัน</h1></div>'+
-    '<div class="ph-next"><b class="n">'+I.passed+'/3</b><span>ช่วงที่ผ่านแล้ว<br><b>'+(I.n===4?'':'ถัดไป: ')+next+'</b></span></div></div>'+
+    '<div class="wrap"><div class="ph-in"><div class="ph-top"><div class="ph-greet"><p class="ph-hi"><span class="wave" aria-hidden="true">👋</span><span class="tx"><span class="s">สวัสดี</span> <b>ครู'+esc(first)+'</b></span></p><h1><span aria-hidden="true">🚩</span>เส้นทาง PA ของฉัน</h1></div>'+
+    '<div class="ph-next'+(I.n===4?' full':'')+'"><div class="pring"><svg viewBox="0 0 100 100" aria-hidden="true">'+[0,1,2].map(i=>'<circle cx="50" cy="50" r="42" pathLength="360" class="'+(i<I.passed?'on':'')+'" stroke-dasharray="104 256" stroke-dashoffset="'+(-i*120-8)+'"/>').join('')+'</svg><b>'+I.passed+'<small>/3</small></b></div>'+
+    '<div class="nx"><span class="k">'+(I.n===4?'🎉 ยอดเยี่ยมมาก':'✨ ผ่านแล้ว '+I.passed+' จาก 3 ช่วง')+'</span><span class="v">'+(I.n===4?'':'<em>ถัดไป</em>')+'<b>'+next+'</b></span></div></div></div>'+
     '<div class="road"><svg class="rd" viewBox="0 0 1184 330" preserveAspectRatio="none" aria-hidden="true"><path d="'+full+'" stroke="var(--shade)" stroke-width="13"/><path d="'+(I.n===4?full:half)+'" stroke="var(--a)" stroke-width="13"/><path class="flow" d="'+(I.n===4?full:half)+'" stroke="#fff" stroke-width="3" stroke-dasharray="14 14"/></svg>'+
     names.map((t,i)=>'<button type="button" class="stn'+(i<I.passed?' done':i===I.cur?' now':'')+(i===at?' sel':'')+'" aria-pressed="'+(i===at)+'" style="left:'+X[i]+'%;top:'+(Y[i]/3.3).toFixed(1)+'%" onclick="goStation('+i+')"><span class="bx">'+pic(ics[i])+'</span><span>'+t+'</span></button>').join('')+
     (I.n===4?'':'<svg class="pin" style="left:'+X[I.cur]+'%;top:'+(Y[I.cur]/3.3).toFixed(1)+'%" viewBox="0 0 44 52" aria-hidden="true"><path d="M22 50S40 32 40 19A18 18 0 1 0 4 19C4 32 22 50 22 50z" style="fill:var(--l);stroke:none"/><circle cx="22" cy="19" r="8" fill="var(--b)"/></svg>')+
@@ -2240,7 +2293,9 @@ function drawPresent(X,enter){
   d.classList.toggle('light',inkOn(S.T.header)!=='#ffffff');
   d.classList.remove('enter');
   d.innerHTML='<div class="deco">'+(p.deco||[]).map(k=>li(k)).join('')+'</div><button class="hbtn x" style="color:#1f2430" onclick="presentOff()">✕ ปิด</button><div class="pvh'+(p.box?' box" style="--g:'+p.box:'')+'"><div class="hb"><span class="tile">'+li(p.ic)+'</span><div class="ht">'+(p.top?'<small>'+p.top+'</small>':'')+'<h1>'+p.t+'</h1>'+(p.sub&&!p.box?'<small>'+p.sub+'</small>':'')+'</div></div>'+(p.box?'<span class="cnt2">'+p.sub+'</span>':'')+'</div><div class="pvbody">'+p.h+'</div>'+
-    '<div class="pvf"><span>ข้อมูลล่าสุด '+thDate(S.lastFetch)+' · อัปเดตอัตโนมัติ</span>'+(n>1?(n<=16?'<span class="pvpips" aria-hidden="true">'+P.map((_,i)=>'<i class="'+(i===S.pvI?'on':'')+'"></i>').join('')+'</span>':'')+'<span class="pvn"><button class="hbtn" aria-label="หน้าก่อนหน้า" onclick="pvGo(-1)"'+(S.pvI?'':' disabled')+'>←</button>'+(S.pvI+1)+' / '+n+'<button class="hbtn" aria-label="หน้าถัดไป" onclick="pvGo(1)"'+(S.pvI<n-1?'':' disabled')+'>→</button></span>':'')+'</div>';
+    '<div class="pvf'+(n>1?'':' solo')+'"><span class="upd">ข้อมูลล่าสุด '+thDate(S.lastFetch)+' · อัปเดตอัตโนมัติ</span>'+
+    '<div class="cred">'+String(S.settings.footerText||'').split(/\n/).filter(t=>t.trim()).map(t=>'<span>'+lineHTML(t)+'</span>').join('')+'</div>'+
+    (n>1?'<div class="pvctl">'+(n<=16?'<span class="pvpips" aria-hidden="true">'+P.map((_,i)=>'<i class="'+(i===S.pvI?'on':'')+'"></i>').join('')+'</span>':'')+'<span class="pvn"><button class="pvb" aria-label="หน้าก่อนหน้า" onclick="pvGo(-1)"'+(S.pvI?'':' disabled')+'><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><b>'+(S.pvI+1)+' / '+n+'</b><button class="pvb" aria-label="หน้าถัดไป" onclick="pvGo(1)"'+(S.pvI<n-1?'':' disabled')+'><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></span></div>':'')+'</div>';
   pvHead(); pvFit();
   if(enter){ void d.offsetWidth; d.classList.add('enter'); pvCount(); }
 }

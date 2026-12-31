@@ -799,6 +799,34 @@ body.hd-rep #mixWrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1
   .pvf .cred{border-top:1px solid rgba(127,127,127,.45);padding-top:10px;width:100%}
 }
 @media (max-height:500px) and (orientation:landscape){.pvf .upd{display:none}#present .pvf{grid-template-columns:1fr auto;grid-template-areas:'cred ctl'}#present .pvb{width:44px;height:44px}.pvf .cred{font-size:11px;line-height:1.4}.pvctl .pvpips{display:none}}
+
+/* ---------- แถบหัวข้อระบบ (แบบ ก) ---------- */
+#sysBar{display:none}
+body.hd-bar #sysBar{display:block;position:relative;z-index:3;background:#fff;color:#1f2430;border-bottom:8px solid var(--a);box-shadow:0 8px 0 rgba(0,0,0,.18);margin:4px 0 8px}
+body.hd-bar .topbar .brand{display:none}body.hd-bar .topbar{justify-content:flex-end}
+body.hd-bar .hero,body.hd-bar .doodle,body.hd-bar .spark,body.hd-bar .fx{display:none}
+body.hd-new .hdr{padding-bottom:0}body.path-edit.hd-bar .hdr{padding-bottom:30px}
+body.hd-new #pathHero{display:block;position:relative;z-index:2}
+#sysBar .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:18px;padding:14px 16px}
+#sysBar img{width:76px;height:76px;object-fit:contain;flex:none}
+#sysBar .t{font-family:'Kanit';font-weight:800;font-size:clamp(19px,2.6vw,36px);line-height:1.35;color:#2b3578}
+#sysBar .s{font-family:'Kanit';font-weight:500;font-size:clamp(13px,1.3vw,18px);color:#5b6170}
+.road.fresh .stn{cursor:default}.road.fresh .stn:hover .bx{transform:none}
+.nx .k.due{color:#a3185a}
+@media (max-width:700px){
+  #sysBar .in{justify-content:flex-start;gap:10px;padding:8px 12px}
+  #sysBar img{width:48px;height:48px}
+  #sysBar .t{font-size:clamp(15px,4.5vw,21px)}#sysBar .s{font-size:12px}
+  body.hd-new .road{display:none}body.hd-new .hill{display:none}
+  body.hd-new .ph-top{padding:8px 0 16px;gap:8px}
+  body.hd-new .ph-hi{margin-bottom:4px;font-size:clamp(26px,8vw,38px)}
+  body.hd-new #pathHero h1{display:none}
+}
+
+/* ---------- ตราโรงเรียนบนสไลด์หน้าแรก ---------- */
+#present .pvh .tile.logo{background:#fff;border-radius:50%;width:calc(var(--u)*7);height:calc(var(--u)*7);transform:none}
+#present .pvh .tile.logo img{width:calc(var(--u)*5.8);height:calc(var(--u)*5.8);min-width:0;min-height:0;object-fit:contain;display:block}
+@media (max-width:900px) and (orientation:portrait){#present .pvh .tile.logo{width:56px;height:56px}#present .pvh .tile.logo img{width:46px;height:46px}}
 </style>
 </head>
 <body>
@@ -851,6 +879,7 @@ body.hd-rep #mixWrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1
     </div>
     <div class="meta" id="meta"></div>
   </div>
+  <div id="sysBar"></div>
   <div id="pathHero"></div>
   <div id="repHero"></div>
 </header>
@@ -1545,10 +1574,10 @@ function renderFormBanner(rec){
 /* ตรวจความจำในเครื่องกับชีต: ถ้าข้อมูลถูกลบจากชีตแล้ว ให้ลืมทันที */
 async function verifySaved(){
   const tk=store('pa2570_token'); S.tokenOk=false;
-  if(!tk){ renderFormBanner(); return; }
+  if(!tk){ S.tokDone=true; renderFormBanner(); syncUi(); return; }
   try{ const d=await api('getByToken',tk); S.tokenOk=true; S.savedName=fullName(d.record); store('pa2570_name',S.savedName); if(uiPath()&&!S.editToken&&!S.adminEditId&&S.view==='form'){ await loadEdit(tk); return; } }
   catch(e){ if(/ไม่พบข้อมูล/.test(e.message)){ store('pa2570_token',null); store('pa2570_name',null); } }
-  renderFormBanner();
+  S.tokDone=true; renderFormBanner(); syncUi();
 }
 function forgetDevice(){
   store('pa2570_token',null); store('pa2570_name',null); S.tokenOk=false; S.savedName='';
@@ -1976,9 +2005,32 @@ function syncUi(){
   B.toggle('hd-path',main&&S.view==='form'); B.toggle('hd-rep',rep);
   const t=document.querySelector('.tab[data-v=form]'); if(t) t.textContent=p?'🚩 เส้นทาง PA ของฉัน':'✍️ ครูกรอกประเด็นท้าทาย';
   const ev=$('evWrap'), home=main?$('evSlot'):$('view-form'); if(ev&&ev.parentNode!==home) home.appendChild(ev);
-  if(main) renderPath();
+  const bar=uiPath()&&S.view==='form'&&!S.adminEditId, fresh=bar&&!S.editToken&&!(store('pa2570_token')&&!S.tokDone);
+  B.toggle('hd-bar',bar); B.toggle('hd-new',fresh);
+  if(bar) renderSysBar();
+  if(main) renderPath(); else if(fresh) renderFresh(); else if(bar) $('pathHero').innerHTML='';
   if(rep) renderDots();
 }
+/* ---------- แถบหัวข้อระบบ ---------- */
+function renderSysBar(){
+  const st=S.settings, src=logoSrc(), t=esc(st.header1||'ประเด็นท้าทายในการพัฒนางาน (PA)').replace(/^ประเด็นท้าทาย/,'<span class="nw">ประเด็นท้าทาย</span><wbr>');
+  const h='<div class="in"><img src="'+esc(src)+'" alt="ตราโรงเรียน" onerror="this.onerror=null;this.src=LOGO"><div><div class="t">'+t+' <span class="nw">ปีงบประมาณ '+esc(st.fiscalYear||'')+'</span></div><div class="s">'+esc(st.schoolName||'')+'</div></div></div>';
+  const e=$('sysBar'); if(e._h!==h){ e._h=h; e.innerHTML=h; }
+}
+/* ---------- หน้าของครูที่ยังไม่ได้ส่ง ---------- */
+function renderFresh(){
+  const shut=!!S.closedMsg, dl=S.settings.deadline, X=[13,50,87], Y=[226,150,76], full='M154 226C330 226 400 150 592 150S880 76 1030 76';
+  const when=!shut&&dl?'<span class="k due">⏰ '+(lateOpen()?'เลยกำหนดแล้ว ':'ส่งภายใน ')+thDateLong(dl)+'</span>':'';
+  $('pathHero').innerHTML=HILL+'<div class="wrap"><div class="ph-in"><div class="ph-top"><div class="ph-greet"><p class="ph-hi"><span class="wave" aria-hidden="true">👋</span><span class="tx"><span class="s">สวัสดี</span> <b>คุณครู</b></span></p><h1><span aria-hidden="true">🚩</span>เส้นทาง PA ของฉัน</h1></div>'+
+    '<div class="ph-next">'+ringHTML(0)+'<div class="nx"><span class="k">✨ '+(shut?'เส้นทาง PA มี 3 ช่วง':'มาเริ่มกันเลย มี 3 ช่วง')+'</span><span class="v">'+(shut?'<b>'+esc(S.closedMsg)+'</b>':'<em>เริ่มที่</em><b>ส่งประเด็นท้าทาย</b>')+'</span>'+when+'</div></div></div>'+
+    '<div class="road fresh"><svg class="rd" viewBox="0 0 1184 330" preserveAspectRatio="none" aria-hidden="true"><path d="'+full+'" stroke="var(--shade)" stroke-width="13"/><path class="flow" d="'+full+'" stroke="#fff" stroke-width="3" stroke-dasharray="14 14" opacity=".55"/></svg>'+
+    ['ส่งประเด็น','เพิ่มหลักฐาน','สำเร็จ'].map((t,i)=>'<div class="stn'+(i?'':' now sel')+'" style="left:'+X[i]+'%;top:'+(Y[i]/3.3).toFixed(1)+'%"><span class="bx">'+pic(['pen','up','star'][i])+'</span><span>'+t+'</span></div>').join('')+
+    pinSVG(X[0],Y[0])+flagSVG(X[2],Y[2])+'</div></div></div>';
+}
+const HILL='<svg class="hill" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V60c160-34 260 34 420 0s240 20 400-20 260 20 380-30v110z" fill="var(--shade)" opacity=".55"/></svg>';
+function ringHTML(n){return '<div class="pring"><svg viewBox="0 0 100 100" aria-hidden="true">'+[0,1,2].map(i=>'<circle cx="50" cy="50" r="42" pathLength="360" class="'+(i<n?'on':'')+'" stroke-dasharray="104 256" stroke-dashoffset="'+(-i*120-8)+'"/>').join('')+'</svg><b>'+n+'<small>/3</small></b></div>';}
+function pinSVG(x,y){return '<svg class="pin" style="left:'+x+'%;top:'+(y/3.3).toFixed(1)+'%" viewBox="0 0 44 52" aria-hidden="true"><path d="M22 50S40 32 40 19A18 18 0 1 0 4 19C4 32 22 50 22 50z" style="fill:var(--l);stroke:none"/><circle cx="22" cy="19" r="8" fill="var(--b)"/></svg>';}
+function flagSVG(x,y){return '<svg class="flag" style="left:'+x+'%;top:'+(y/3.3).toFixed(1)+'%" viewBox="0 0 60 64" aria-hidden="true"><path d="M8 62V4" stroke="var(--l)" stroke-width="4"/><path class="wv" d="M10 6h42L42 19l10 13H10z" style="fill:var(--a);stroke:none"/></svg>';}
 /* ---------- หน้าของครู ---------- */
 function pathInfo(){
   const ev=S.evSrv||null, n=evDoneN(ev), st=(S.ev&&S.ev.state)||{};
@@ -2266,7 +2318,7 @@ function pvPages(X){
     if(k==='sum'){
       const u=evInUse(), mx=Math.max(1,...X.G.map(g=>g.has.length+g.no.length+g.miss.length)), ds=Math.max(1.5,Math.min(2.9,30.5/mx-.38)).toFixed(2); let q=0;
       const d=(c,ic)=>'<i class="pd '+c+'" style="--i:'+(q++)+'">'+li(ic)+'</i>';
-      out.push({ic:'flag',t:'<span class="nw">ประเด็นท้าทาย PA</span> <span class="nw">ปีงบประมาณ '+fy+'</span>',sub:esc(S.settings.schoolName||''),deco:['target','rocket','bulb'],h:'<div class="two"><div class="an"><div class="num">'+v(X.n,'คน')+'</div><div class="of">'+(know?'ส่งแล้ว จากครูทั้งหมด '+X.tot+' คน':'ส่งประเด็นท้าทายแล้ว')+'</div>'+
+      out.push({ic:'flag',logo:true,t:'<span class="nw">ประเด็นท้าทาย PA</span> <span class="nw">ปีงบประมาณ '+fy+'</span>',sub:esc(S.settings.schoolName||''),deco:['target','rocket','bulb'],h:'<div class="two"><div class="an"><div class="num">'+v(X.n,'คน')+'</div><div class="of">'+(know?'ส่งแล้ว จากครูทั้งหมด '+X.tot+' คน':'ส่งประเด็นท้าทายแล้ว')+'</div>'+
         (know?'<div class="pvroad"><i style="width:'+pct+'%"></i><b style="left:'+Math.max(9,Math.min(91,pct))+'%">ร้อยละ '+pct+'</b></div>':'')+(u?'<div class="pvchip">'+li('fchk')+'ส่งหลักฐานแล้ว '+X.ev+' คน</div>':'')+'</div>'+
         '<div class="pvp an" style="--i:2;--ds:'+ds+'"><div class="pvleg"><span><i class="pd">'+li('user')+'</i>ส่งประเด็นแล้ว</span>'+(u?'<span><i class="pd e">'+li('user')+'</i>ส่งหลักฐานแล้ว</span>':'')+(X.Ro.length?'<span><i class="pd m">'+li('user')+'</i>ยังไม่ส่ง</span>':'')+'</div>'+
         X.G.map(g=>{const x=gx(g.g),n=g.has.length+g.no.length;return '<div class="pvr" style="--g:'+x.c+'"><span class="gt">'+li(x.ic)+'</span><span class="gn">'+lineHTML(g.g)+'</span><span class="ds">'+g.has.map(()=>d('e',x.ic)).join('')+g.no.map(()=>d('',x.ic)).join('')+g.miss.map(()=>d('m',x.ic)).join('')+'</span><span class="gc'+(n?'':' z')+'">'+n+(X.Ro.length?' / '+(n+g.miss.length):'')+' คน</span></div>';}).join('')+'</div></div>'});
@@ -2286,13 +2338,13 @@ function pvPages(X){
     if(k==='ev') out.push({ic:'fchk',t:'<span class="nw">ความคืบหน้าหลักฐาน</span><span class="nw">ผลการดำเนินงาน</span>',sub:'จากครูที่ส่งประเด็นแล้ว '+X.n+' คน',deco:['fchk','img','chart'],h:'<div class="two"><div class="an"><div class="num">'+v(X.full,'คน')+'</div><div class="of">เพิ่มหลักฐานครบ 4 หัวข้อแล้ว</div><div class="pvchip">'+li('fchk')+'เริ่มเพิ่มหลักฐานแล้ว '+X.ev+' คน</div></div><div class="evs">'+
       EV_DEF.map((d,i)=>{const z=EV_IC[d.k],n=R.filter(r=>evDone(E[r.id],d.k)).length,C=2*Math.PI*42;return '<div class="evt an" style="--g:'+z[1]+';--i:'+(i+1)+'"><div class="rg"><svg class="r" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#eceae5" stroke-width="13"/>'+(n?'<circle cx="50" cy="50" r="42" fill="none" stroke="'+z[1]+'" stroke-width="13" stroke-dasharray="'+(C*n/Math.max(1,X.n)).toFixed(1)+' '+C.toFixed(1)+'"/>':'')+'</svg>'+li(z[0])+'</div><div><div class="t">'+EV_SHORT[d.k]+'</div><div class="v">'+v(n,'คน')+'</div></div></div>';}).join('')+'</div></div>'});
   });
-  return out.length?out:[{ic:'flag',t:'<span class="nw">ประเด็นท้าทาย PA</span> <span class="nw">ปีงบประมาณ '+fy+'</span>',sub:'',deco:['target'],h:'<div class="of">ยังไม่มีข้อมูลสำหรับหน้าที่เลือก</div>'}];
+  return out.length?out:[{ic:'flag',logo:true,t:'<span class="nw">ประเด็นท้าทาย PA</span> <span class="nw">ปีงบประมาณ '+fy+'</span>',sub:'',deco:['target'],h:'<div class="of">ยังไม่มีข้อมูลสำหรับหน้าที่เลือก</div>'}];
 }
 function drawPresent(X,enter){
   const P=pvPages(X), n=P.length, d=$('present'); S.pvI=Math.max(0,Math.min(n-1,S.pvI||0)); const p=P[S.pvI];
   d.classList.toggle('light',inkOn(S.T.header)!=='#ffffff');
   d.classList.remove('enter');
-  d.innerHTML='<div class="deco">'+(p.deco||[]).map(k=>li(k)).join('')+'</div><button class="hbtn x" style="color:#1f2430" onclick="presentOff()">✕ ปิด</button><div class="pvh'+(p.box?' box" style="--g:'+p.box:'')+'"><div class="hb"><span class="tile">'+li(p.ic)+'</span><div class="ht">'+(p.top?'<small>'+p.top+'</small>':'')+'<h1>'+p.t+'</h1>'+(p.sub&&!p.box?'<small>'+p.sub+'</small>':'')+'</div></div>'+(p.box?'<span class="cnt2">'+p.sub+'</span>':'')+'</div><div class="pvbody">'+p.h+'</div>'+
+  d.innerHTML='<div class="deco">'+(p.deco||[]).map(k=>li(k)).join('')+'</div><button class="hbtn x" style="color:#1f2430" onclick="presentOff()">✕ ปิด</button><div class="pvh'+(p.box?' box" style="--g:'+p.box:'')+'"><div class="hb"><span class="tile'+(p.logo?' logo':'')+'">'+(p.logo?'<img src="'+esc(logoSrc())+'" alt="ตราโรงเรียน" onerror="this.onerror=null;this.src=LOGO">':li(p.ic))+'</span><div class="ht">'+(p.top?'<small>'+p.top+'</small>':'')+'<h1>'+p.t+'</h1>'+(p.sub&&!p.box?'<small>'+p.sub+'</small>':'')+'</div></div>'+(p.box?'<span class="cnt2">'+p.sub+'</span>':'')+'</div><div class="pvbody">'+p.h+'</div>'+
     '<div class="pvf'+(n>1?'':' solo')+'"><span class="upd">ข้อมูลล่าสุด '+thDate(S.lastFetch)+' · อัปเดตอัตโนมัติ</span>'+
     '<div class="cred">'+String(S.settings.footerText||'').split(/\n/).filter(t=>t.trim()).map(t=>'<span>'+lineHTML(t)+'</span>').join('')+'</div>'+
     (n>1?'<div class="pvctl">'+(n<=16?'<span class="pvpips" aria-hidden="true">'+P.map((_,i)=>'<i class="'+(i===S.pvI?'on':'')+'"></i>').join('')+'</span>':'')+'<span class="pvn"><button class="pvb" aria-label="หน้าก่อนหน้า" onclick="pvGo(-1)"'+(S.pvI?'':' disabled')+'><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><b>'+(S.pvI+1)+' / '+n+'</b><button class="pvb" aria-label="หน้าถัดไป" onclick="pvGo(1)"'+(S.pvI<n-1?'':' disabled')+'><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></span></div>':'')+'</div>';

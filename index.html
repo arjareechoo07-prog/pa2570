@@ -831,7 +831,7 @@ body.hd-new #pathHero{display:block;position:relative;z-index:2}
 /* ---------- โหมดนำเสนอ: แถบหัวและท้ายสีน้ำเงินเข้ม คาดเส้นสี ---------- */
 body #present{gap:calc(var(--u)*1.1)}
 .pvbody{z-index:1}
-body #present .pvh{margin:calc(var(--u)*-2.2) calc(var(--u)*-3) 0;padding:calc(var(--u)*.9) 120px;justify-content:center;background:#1f2553;border-bottom:calc(var(--u)*.45) solid var(--a);z-index:2}
+body #present .pvh{margin:calc(var(--u)*-2.2) calc(var(--u)*-3) 0;padding:calc(var(--u)*.9) 120px calc(var(--u)*.9) calc(var(--u)*3);justify-content:flex-start;background:#1f2553;border-bottom:calc(var(--u)*.45) solid var(--a);z-index:2}
 body #present .pvh h1{color:#fff;font-size:calc(var(--u)*2.6*var(--k,1));line-height:1.3}
 body #present .pvh small{color:#ffd43b;font-size:calc(var(--u)*1.2)}
 body #present .pvh .cnt2{color:#fff}
@@ -1954,8 +1954,8 @@ function renderAdmin(tab){
   }else{
     const st=A.settings, fld=(k,l,type,full)=>'<div class="f '+(full?'c12':'c6')+'" style="grid-column:span '+(full?12:6)+'"><label class="lb">'+l+'</label><input class="ctl" id="s_'+k+'" type="'+(type||'text')+'" value="'+esc(st[k]||'')+'"></div>';
     body='<div class="tip" style="margin-bottom:14px">🎨 การเปลี่ยน<b>โทนสีของระบบ</b> ย้ายไปอยู่ที่ <b>หน้ารายงานผู้อำนวยการ</b> → ปุ่ม “🎨 ธีมสี”</div>'+
-      '<div class="adm-sec"><h4>🧭 แบบหน้าตาของระบบ</h4><div class="uisw"><label><input type="radio" name="uiMode" value="classic" '+(st.uiMode==='path'?'':'checked')+'><b>แบบเดิม</b>แบบฟอร์มกรอกประเด็นท้าทาย</label><label><input type="radio" name="uiMode" value="path" '+(st.uiMode==='path'?'checked':'')+'><b>เส้นทาง PA</b>ครูเห็นการ์ดของตนเอง ความคืบหน้า และการ์ดความสำเร็จ</label></div><p style="margin:10px 0 0;color:var(--ink-2);font-size:14px">สลับได้ตลอด ข้อมูลและหลักฐานที่ส่งแล้วไม่เปลี่ยน หากต้องการรับเฉพาะประเด็นท้าทาย ให้เลือก “แบบเดิม” และปิด “เปิดให้ครูเพิ่มหลักฐาน” ด้านล่าง</p></div>'+
-      '<div class="adm-sec"><h4>👥 รายชื่อครูทั้งหมด (ใช้ดูว่าใครยังไม่ส่ง ในแบบเส้นทาง PA)</h4><textarea class="ctl" id="s_roster" rows="7" oninput="rosterNote()" placeholder="คัดลอกจาก Excel มาวางได้เลย บรรทัดละ 1 คน เช่น&#10;นางสาวตัวอย่าง ใจดี | ภาษาไทย&#10;นายสมมติ ตั้งใจ | คณิตศาสตร์">'+esc(st.roster||'')+'</textarea><div id="rosterInfo" style="margin-top:6px;font-size:14px"></div><p style="margin:4px 0 0;color:var(--ink-2);font-size:14px">เห็นเฉพาะผู้ดูแลและผู้อำนวยการ ครูไม่เห็นรายชื่อนี้</p></div>'+
+      '<div class="adm-sec"><h4>🧭 แบบหน้าตาของระบบ</h4><div class="uisw"><label><input type="radio" name="uiMode" value="classic" '+(st.uiMode==='path'?'':'checked')+'><b>แบบเดิม</b>แบบฟอร์มกรอกประเด็นท้าทาย</label><label><input type="radio" name="uiMode" value="path" '+(st.uiMode==='path'?'checked':'')+'><b>เส้นทางประเด็นท้าทาย</b>ครูเห็นการ์ดของตนเอง ความคืบหน้า และการ์ดความสำเร็จ</label></div><p style="margin:10px 0 0;color:var(--ink-2);font-size:14px">สลับได้ตลอด ข้อมูลและหลักฐานที่ส่งแล้วไม่เปลี่ยน หากต้องการรับเฉพาะประเด็นท้าทาย ให้เลือก “แบบเดิม” และปิด “เปิดให้ครูเพิ่มหลักฐาน” ด้านล่าง</p></div>'+
+      '<div class="adm-sec"><h4>👥 รายชื่อครูทั้งหมด (ใช้ดูว่าใครยังไม่ส่ง ในแบบเส้นทางประเด็นท้าทาย)</h4><textarea class="ctl" id="s_roster" rows="7" oninput="rosterNote()" placeholder="คัดลอกจาก Excel มาวางได้เลย บรรทัดละ 1 คน เช่น&#10;นางสาวตัวอย่าง ใจดี | ภาษาไทย&#10;นายสมมติ ตั้งใจ | คณิตศาสตร์">'+esc(st.roster||'')+'</textarea><div id="rosterInfo" style="margin-top:6px;font-size:14px"></div><p style="margin:4px 0 0;color:var(--ink-2);font-size:14px">เห็นเฉพาะผู้ดูแลและผู้อำนวยการ ครูไม่เห็นรายชื่อนี้</p></div>'+
       '<div class="adm-sec"><h4>📝 ข้อความส่วนหัว</h4><div class="grid">'+fld('header1','บรรทัดที่ 1 (ระบบต่อท้ายด้วย “ปีงบประมาณ …” ให้อัตโนมัติ)','text',1)+fld('header2','บรรทัดที่ 2','text',1)+
         fld('fiscalYear','ปีงบประมาณ')+fld('schoolName','ชื่อโรงเรียน (ป้ายสีขาว)')+fld('affiliation','สังกัด (ใช้ในหน้าพิมพ์)','text',1)+
         fld('logoUrl','🖼️ ลิงก์โลโก้ (เว้นว่าง = ใช้ตราโรงเรียนในระบบ)','text',1)+'</div></div>'+
@@ -2041,7 +2041,7 @@ function syncUi(){
   const B=document.body.classList, p=pathOn(), main=p&&!S.pathEdit, rep=uiPath()&&S.view==='report'&&!!S.repKey;
   B.toggle('ui-path',uiPath()); B.toggle('on-path',main); B.toggle('path-edit',p&&!!S.pathEdit);
   B.toggle('hd-path',main&&S.view==='form'); B.toggle('hd-rep',rep);
-  const t=document.querySelector('.tab[data-v=form]'); if(t) t.textContent=p?'🚩 เส้นทาง PA ของฉัน':'✍️ ครูกรอกประเด็นท้าทาย';
+  const t=document.querySelector('.tab[data-v=form]'); if(t) t.textContent=p?'🚩 ประเด็นท้าทายของฉัน':'✍️ ครูกรอกประเด็นท้าทาย';
   const ev=$('evWrap'), home=main?$('evSlot'):$('view-form'); if(ev&&ev.parentNode!==home) home.appendChild(ev);
   const bar=uiPath()&&S.view==='form'&&!S.adminEditId, fresh=bar&&!S.editToken&&!(store('pa2570_token')&&!S.tokDone);
   B.toggle('hd-bar',bar); B.toggle('hd-new',fresh);
@@ -2059,10 +2059,10 @@ function renderSysBar(){
 function renderFresh(){
   const shut=!!S.closedMsg, dl=S.settings.deadline, X=[13,50,87], Y=[226,150,76], full='M154 226C330 226 400 150 592 150S880 76 1030 76';
   const when=!shut&&dl?'<span class="k due">⏰ '+(lateOpen()?'เลยกำหนดแล้ว ':'ส่งภายใน ')+thDateLong(dl)+'</span>':'';
-  $('pathHero').innerHTML=HILL+'<div class="wrap"><div class="ph-in"><div class="ph-top"><div class="ph-greet"><p class="ph-hi"><span class="wave" aria-hidden="true">👋</span><span class="tx"><span class="s">สวัสดี</span> <b>คุณครู</b></span></p><h1><span aria-hidden="true">🚩</span>เส้นทาง PA ของฉัน</h1></div>'+
-    '<div class="ph-next">'+ringHTML(0)+'<div class="nx"><span class="k">✨ '+(shut?'เส้นทาง PA มี 3 ช่วง':'มาเริ่มกันเลย มี 3 ช่วง')+'</span><span class="v">'+(shut?'<b>'+esc(S.closedMsg)+'</b>':'<em>เริ่มที่</em><b>ส่งประเด็นท้าทาย</b>')+'</span>'+when+'</div></div></div>'+
+  $('pathHero').innerHTML=HILL+'<div class="wrap"><div class="ph-in"><div class="ph-top"><div class="ph-greet"><p class="ph-hi"><span class="wave" aria-hidden="true">👋</span><span class="tx"><span class="s">สวัสดี</span> <b>คุณครู</b></span></p><h1><span aria-hidden="true">🚩</span>เส้นทางประเด็นท้าทายของฉัน</h1></div>'+
+    '<div class="ph-next">'+ringHTML(0)+'<div class="nx"><span class="k">✨ '+(shut?'ประเด็นท้าทายมี 3 ช่วง':'มาเริ่มกันเลย มี 3 ช่วง')+'</span><span class="v">'+(shut?'<b>'+esc(S.closedMsg)+'</b>':'<em>เริ่มที่</em><b>ส่งประเด็นท้าทาย</b>')+'</span>'+when+'</div></div></div>'+
     '<div class="road fresh"><svg class="rd" viewBox="0 0 1184 330" preserveAspectRatio="none" aria-hidden="true"><path d="'+full+'" stroke="var(--shade)" stroke-width="13"/><path class="flow" d="'+full+'" stroke="#fff" stroke-width="3" stroke-dasharray="14 14" opacity=".55"/></svg>'+
-    ['ส่งประเด็น','เพิ่มหลักฐาน','สำเร็จ'].map((t,i)=>'<div class="stn'+(i?'':' now sel')+'" style="left:'+X[i]+'%;top:'+(Y[i]/3.3).toFixed(1)+'%"><span class="bx">'+pic(['pen','up','star'][i])+'</span><span>'+t+'</span></div>').join('')+
+    ['ส่งประเด็นท้าทาย','เพิ่มหลักฐาน','สำเร็จ'].map((t,i)=>'<div class="stn'+(i?'':' now sel')+'" style="left:'+X[i]+'%;top:'+(Y[i]/3.3).toFixed(1)+'%"><span class="bx">'+pic(['pen','up','star'][i])+'</span><span>'+t+'</span></div>').join('')+
     pinSVG(X[0],Y[0])+flagSVG(X[2],Y[2])+'</div></div></div>';
 }
 const HILL='<svg class="hill" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V60c160-34 260 34 420 0s240 20 400-20 260 20 380-30v110z" fill="var(--shade)" opacity=".55"/></svg>';
@@ -2076,11 +2076,11 @@ function pathInfo(){
 }
 function renderPath(){
   const r=S.editRec, I=pathInfo(), at=S.pathAt!=null?S.pathAt:(I.n===4?2:I.n>0?1:0);
-  const first=String(r.name||'').trim().split(/\s+/)[0], names=['ส่งประเด็น','เพิ่มหลักฐาน','สำเร็จ'], ics=['pen','up','star'], X=[13,50,87], Y=[226,150,76];
+  const first=String(r.name||'').trim().split(/\s+/)[0], names=['ส่งประเด็นท้าทาย','เพิ่มหลักฐาน','สำเร็จ'], ics=['pen','up','star'], X=[13,50,87], Y=[226,150,76];
   const next=I.n===4?'ครบทุกช่วงแล้ว':I.open||!I.loaded?'เพิ่มหลักฐาน':(I.msg==='ยังไม่เปิดให้เพิ่มข้อมูลส่วนนี้'?'รอเปิดรับหลักฐาน':'ปิดรับหลักฐานแล้ว');
   const full='M154 226C330 226 400 150 592 150S880 76 1030 76', half='M154 226C330 226 400 150 592 150';
   $('pathHero').innerHTML='<svg class="hill" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V60c160-34 260 34 420 0s240 20 400-20 260 20 380-30v110z" fill="var(--shade)" opacity=".55"/></svg>'+
-    '<div class="wrap"><div class="ph-in"><div class="ph-top"><div class="ph-greet"><p class="ph-hi"><span class="wave" aria-hidden="true">👋</span><span class="tx"><span class="s">สวัสดี</span> <b>ครู'+esc(first)+'</b></span></p><h1><span aria-hidden="true">🚩</span>เส้นทาง PA ของฉัน</h1></div>'+
+    '<div class="wrap"><div class="ph-in"><div class="ph-top"><div class="ph-greet"><p class="ph-hi"><span class="wave" aria-hidden="true">👋</span><span class="tx"><span class="s">สวัสดี</span> <b>ครู'+esc(first)+'</b></span></p><h1><span aria-hidden="true">🚩</span>เส้นทางประเด็นท้าทายของฉัน</h1></div>'+
     '<div class="ph-next'+(I.n===4?' full':'')+'"><div class="pring"><svg viewBox="0 0 100 100" aria-hidden="true">'+[0,1,2].map(i=>'<circle cx="50" cy="50" r="42" pathLength="360" class="'+(i<I.passed?'on':'')+'" stroke-dasharray="104 256" stroke-dashoffset="'+(-i*120-8)+'"/>').join('')+'</svg><b>'+I.passed+'<small>/3</small></b></div>'+
     '<div class="nx"><span class="k">'+(I.n===4?'🎉 ยอดเยี่ยมมาก':'✨ ผ่านแล้ว '+I.passed+' จาก 3 ช่วง')+'</span><span class="v">'+(I.n===4?'':'<em>ถัดไป</em>')+'<b>'+next+'</b></span></div></div></div>'+
     '<div class="road"><svg class="rd" viewBox="0 0 1184 330" preserveAspectRatio="none" aria-hidden="true"><path d="'+full+'" stroke="var(--shade)" stroke-width="13"/><path d="'+(I.n===4?full:half)+'" stroke="var(--a)" stroke-width="13"/><path class="flow" d="'+(I.n===4?full:half)+'" stroke="#fff" stroke-width="3" stroke-dasharray="14 14"/></svg>'+

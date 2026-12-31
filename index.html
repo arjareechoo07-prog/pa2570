@@ -631,7 +631,7 @@ body.hd-rep .charts .chart-box{height:280px}
   .pp td,.pp th{border:1px solid #555;padding:6px 9px;vertical-align:top;text-align:left;white-space:pre-line}.pp th{width:170px;background:#eee;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 /* ================= โหมดนำเสนอ ================= */
-#present{--u:min(1vw,1.777vh);position:fixed;inset:0;z-index:90;background:var(--sbg,var(--header));color:var(--sink,var(--header-ink));overflow:hidden;padding:calc(var(--u)*2.2) calc(var(--u)*3);display:flex;flex-direction:column;gap:calc(var(--u)*1.4);transition:background .45s}
+#present{--u:min(1vw,1.777vh);position:fixed;inset:0;z-index:90;background:var(--header);color:var(--header-ink);overflow:hidden;padding:calc(var(--u)*2.2) calc(var(--u)*3);display:flex;flex-direction:column;gap:calc(var(--u)*1.4);transition:background .45s}
 #present *{box-sizing:border-box}
 #present svg.li{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
 #present .deco{position:absolute;inset:0;overflow:hidden;pointer-events:none}
@@ -642,17 +642,17 @@ body.hd-rep .charts .chart-box{height:280px}
 #present .deco svg:nth-child(3){right:24%;top:-5%;width:calc(var(--u)*13);height:calc(var(--u)*13);animation-delay:-6s}
 @keyframes pvfl{0%,100%{transform:rotate(-7deg)}50%{transform:translateY(-14px) rotate(3deg)}}
 .pvh{position:relative;display:flex;align-items:center;gap:calc(var(--u)*1.4);padding-right:120px;min-height:calc(var(--u)*5)}
-.pvh .tile{width:calc(var(--u)*5);height:calc(var(--u)*5);border-radius:calc(var(--u)*1.5);background:#fff;color:var(--sbg,var(--header));display:grid;place-items:center;flex:none;box-shadow:calc(var(--u)*.35) calc(var(--u)*.35) 0 rgba(0,0,0,.25);transform:rotate(-4deg)}
+.pvh .tile{width:calc(var(--u)*5);height:calc(var(--u)*5);border-radius:calc(var(--u)*1.5);background:#fff;color:var(--header);display:grid;place-items:center;flex:none;box-shadow:calc(var(--u)*.35) calc(var(--u)*.35) 0 rgba(0,0,0,.25);transform:rotate(-4deg)}
 #present.light .pvh .tile{color:#1f2430}
 .pvh .tile svg{width:62%;height:62%}
-#present h1{margin:0;font-weight:800;font-size:calc(var(--u)*3.3);line-height:1.3;color:var(--spop,var(--pop))}
-.pvh small{display:block;font-family:'Sarabun';font-weight:600;font-size:calc(var(--u)*1.45);line-height:1.4;color:var(--sink,var(--header-ink))}
+#present h1{margin:0;font-weight:800;font-size:calc(var(--u)*3.3*var(--k,1));line-height:1.3;color:var(--pop)}
+.pvh small{display:block;font-family:'Sarabun';font-weight:600;font-size:calc(var(--u)*1.45);line-height:1.4;color:var(--header-ink)}
 #present .x{position:absolute;right:calc(var(--u)*2);top:calc(var(--u)*2);z-index:3}
 .pvbody{position:relative;flex:1;min-height:0;display:grid;align-items:center}
 .pvbody>*{min-width:0}
 #present .two{display:grid;grid-template-columns:.46fr 1fr;gap:calc(var(--u)*3);align-items:center}
 #present .num{font-family:'Kanit';font-weight:800;font-size:calc(var(--u)*17);line-height:1.05;white-space:nowrap;text-shadow:.035em .035em 0 rgba(0,0,0,.28)}
-#present .num small{font-size:.24em;font-weight:700;margin-left:.22em;text-shadow:none;color:var(--spop,var(--pop))}
+#present .num small{font-size:.24em;font-weight:700;margin-left:.22em;text-shadow:none;color:var(--pop)}
 #present .of{font-family:'Kanit';font-weight:600;font-size:calc(var(--u)*2.1);line-height:1.45}
 .pvroad{position:relative;height:calc(var(--u)*1.7);border-radius:99px;background:rgba(0,0,0,.28);margin:calc(var(--u)*3) 0 calc(var(--u)*1.6)}
 .pvroad i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--a);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
@@ -667,7 +667,7 @@ body.hd-rep .charts .chart-box{height:280px}
 .pd.m{background:#fff;color:#8a8f9e;box-shadow:inset 0 0 0 calc(var(--u)*.14) #b4b8c4}.pd.m svg{opacity:.55}
 .pd.e:after{content:'✓';position:absolute;right:-18%;top:-18%;width:52%;height:52%;border-radius:50%;background:#ffd23f;color:#1f2430;font:800 calc(var(--d)*.34)/calc(var(--d)*.52) 'Kanit';text-align:center;box-shadow:0 0 0 calc(var(--u)*.12) #fff}
 .pvleg .pd{--ds:1.9}
-.pvr{display:grid;grid-template-columns:calc(var(--u)*3.1) calc(var(--u)*15.5) 1fr auto;gap:calc(var(--u)*1.1);align-items:center;padding:calc(var(--u)*.42) 0;border-top:1px solid #e8e6e1}
+.pvr{display:grid;grid-template-columns:calc(var(--u)*3.1) calc(var(--u)*17) 1fr auto;gap:calc(var(--u)*1.1);align-items:center;padding:calc(var(--u)*.42) 0;border-top:1px solid #e8e6e1}
 .pvr .gt{width:calc(var(--u)*3.1);height:calc(var(--u)*3.1);border-radius:calc(var(--u)*.95);background:var(--g);color:#fff;display:grid;place-items:center}.pvr .gt svg{width:62%;height:62%}
 .pvr .gn{font-family:'Kanit';font-weight:600;font-size:calc(var(--u)*1.5);line-height:1.25}
 .pvr .ds{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.38)}
@@ -690,10 +690,16 @@ body.hd-rep .charts .chart-box{height:280px}
 .lvt .bgi{position:absolute;right:-8%;bottom:-12%;width:calc(var(--u)*11);height:calc(var(--u)*11);opacity:.2}
 .lvt .t{position:relative;display:flex;align-items:center;gap:.5em;font-family:'Kanit';font-weight:600;font-size:calc(var(--u)*1.75);line-height:1.3}.lvt .t svg{width:1.5em;height:1.5em;flex:none}
 .lvt .v{position:relative;font-family:'Kanit';font-weight:800;font-size:calc(var(--u)*7);line-height:1}.lvt .v small{font-size:.3em}
+/* กรอบชื่อกลุ่มสาระฯ สีประจำกลุ่ม บนพื้นหลังสีหลักของระบบ */
+.pvh .hb{display:flex;align-items:center;gap:calc(var(--u)*1.4);min-width:0;max-width:100%}.pvh .ht{min-width:0}
+.pvh.box .hb{background:var(--g);border:calc(var(--u)*.24) solid #fff;border-radius:calc(var(--u)*2);padding:calc(var(--u)*.7) calc(var(--u)*2.6) calc(var(--u)*.7) calc(var(--u)*1);box-shadow:calc(var(--u)*.45) calc(var(--u)*.45) 0 rgba(0,0,0,.28)}
+#present .pvh.box h1,.pvh.box small{color:#fff}#present .pvh.box h1{font-size:calc(var(--u)*2.9*var(--k,1));line-height:1.25}.pvh.box small{font-size:calc(var(--u)*1.25)}
+#present .pvh.box .tile{color:var(--g);box-shadow:none;width:calc(var(--u)*4.6);height:calc(var(--u)*4.6)}
+.pvh .cnt2{flex:none;font-family:'Kanit';font-weight:600;font-size:calc(var(--u)*1.45);color:var(--header-ink)}
 /* ชื่อประเด็น */
 .tts{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.5);align-content:center}
 .tts.one{grid-template-columns:1fr}.tts.one .ttc p{font-size:calc(var(--u)*2.5)}
-.ttc{position:relative;background:#fff;color:#1f2430;border-radius:calc(var(--u)*1.7);padding:calc(var(--u)*1.2) calc(var(--u)*1.5) calc(var(--u)*1.2) calc(var(--u)*5.6);box-shadow:calc(var(--u)*.45) calc(var(--u)*.45) 0 rgba(0,0,0,.24);display:flex;flex-direction:column;justify-content:flex-start;gap:calc(var(--u)*.6)}
+.ttc{border-left:calc(var(--u)*.7) solid var(--g);position:relative;background:#fff;color:#1f2430;border-radius:calc(var(--u)*1.7);padding:calc(var(--u)*1.2) calc(var(--u)*1.5) calc(var(--u)*1.2) calc(var(--u)*5.6);box-shadow:calc(var(--u)*.45) calc(var(--u)*.45) 0 rgba(0,0,0,.24);display:flex;flex-direction:column;justify-content:flex-start;gap:calc(var(--u)*.6)}
 .ttc:last-child:nth-child(odd){grid-column:1/-1}
 .ttc p{padding-top:calc(var(--u)*.2)}
 .ttc .no{position:absolute;left:calc(var(--u)*1.2);top:calc(var(--u)*1.2);width:calc(var(--u)*3.3);height:calc(var(--u)*3.3);border-radius:calc(var(--u)*1);background:var(--g);color:#fff;display:grid;place-items:center;font-family:'Kanit';font-weight:800;font-size:calc(var(--u)*1.9);line-height:1}
@@ -719,7 +725,7 @@ body.hd-rep .charts .chart-box{height:280px}
 #present.enter .pvr .pd{animation:pvpop .45s both;animation-delay:calc(var(--i,0)*32ms + 250ms)}
 #present.enter .tr i,#present.enter .pvroad i{animation:pvgrow 1.1s cubic-bezier(.2,.8,.2,1) .3s both}
 @media (prefers-reduced-motion:reduce){#present *,#present.enter *{animation:none!important}}
-@media (max-width:900px) and (orientation:portrait){#present{--u:2vw;overflow:auto}.pvbody{flex:none}#present .two,.pvlv,.tts,.evs{grid-template-columns:1fr}.pvlv{height:auto}.pvr{grid-template-columns:calc(var(--u)*3.1) 1fr auto}.pvr .ds{grid-column:1/-1;grid-row:2}.pvpips{display:none}.pvn{white-space:nowrap}.pvf2 .ls{min-height:calc(var(--u)*30)}.pvh{padding-right:80px}}
+@media (max-width:900px) and (orientation:portrait){#present{--u:2vw;overflow:auto}#present>*{flex-shrink:0}.pvbody{flex:none}.pvf1 .ls{gap:calc(var(--u)*1.6);padding-top:calc(var(--u)*1.6);padding-bottom:calc(var(--u)*1.6)}#present .two,.pvlv,.tts,.evs{grid-template-columns:1fr}.pvlv{height:auto}.pvr{grid-template-columns:calc(var(--u)*3.1) 1fr auto}.pvr .ds{grid-column:1/-1;grid-row:2}.pvpips{display:none}.pvn{white-space:nowrap}.pvf2 .ls{min-height:calc(var(--u)*30)}.pvh{flex-wrap:wrap;gap:calc(var(--u)*1.2);padding:46px 0 0}#present .x{top:12px;right:12px}.pvh .hb{width:100%}.pvh .ht{flex:1}#present h1{font-size:calc(var(--u)*3.6*var(--k,1))}#present .pvh.box h1{font-size:calc(var(--u)*3.4*var(--k,1))}.pvh.box small{font-size:calc(var(--u)*1.7)}.pvh .cnt2{font-size:calc(var(--u)*1.9)}.pvh.box .hb{padding-right:calc(var(--u)*1.2)}.ttc p{font-size:calc(var(--u)*2.1)}.ttc .mt{font-size:calc(var(--u)*1.7)}.pvr .gn{font-size:calc(var(--u)*1.9)}.pvr .gc{font-size:calc(var(--u)*1.7)}}
 </style>
 </head>
 <body>
@@ -1712,7 +1718,7 @@ function renderList(){
     L.forEach((r,i)=>{
       if(r.group!==cur){
         flush(); cur=r.group; curS=null; const c=gColor(cur);
-        h+='<div class="grp-bar" style="background:'+c+';color:'+inkOn(c)+'"><span class="gi">'+gIcon(cur)+'</span>กลุ่มสาระการเรียนรู้'+esc(cur)+'<span class="gn">'+L.filter(x=>x.group===cur).length+' คน</span></div>';
+        h+='<div class="grp-bar" style="background:'+c+';color:'+inkOn(c)+'"><span class="gi">'+gIcon(cur)+'</span><span style="line-height:1.4"><span class="nw">กลุ่มสาระการเรียนรู้</span>'+lineHTML(cur)+'</span><span class="gn">'+L.filter(x=>x.group===cur).length+' คน</span></div>';
       }
       if(subsOf(r.group)&&r.subgroup!==curS){
         flush(); curS=r.subgroup;
@@ -2081,7 +2087,7 @@ function repStats(){
   const G=names.map(g=>{const a=sortedRecords(R.filter(r=>r.group===g)); return {g:g||'ไม่ระบุกลุ่มสาระ',has:a.filter(r=>evHas(E[r.id])),no:a.filter(r=>!evHas(E[r.id])),miss:miss.filter(x=>x.group===g)};}).filter(x=>Ro.length?x.has.length+x.no.length+x.miss.length:S.options.groups.indexOf(x.g)>=0||x.has.length+x.no.length);
   return {n:R.length,tot,Ro,miss,extra,G,ev:R.filter(r=>evHas(E[r.id])).length,full:R.filter(r=>evDoneN(E[r.id])===4).length};
 }
-function dotRows(X,sel){ const u=evInUse(); return X.G.map((g,i)=>'<'+(sel==null?'div':'button type="button"')+' class="drow'+(sel===i?' on':'')+'"'+(sel==null?'':' onclick="pickDot('+i+')" aria-pressed="'+(sel===i)+'"')+'><span>'+esc(g.g)+'</span><span class="ds">'+
+function dotRows(X,sel){ const u=evInUse(); return X.G.map((g,i)=>'<'+(sel==null?'div':'button type="button"')+' class="drow'+(sel===i?' on':'')+'"'+(sel==null?'':' onclick="pickDot('+i+')" aria-pressed="'+(sel===i)+'"')+'><span>'+lineHTML(g.g)+'</span><span class="ds">'+
   g.has.map(r=>'<i class="dt e"'+(sel==null?'':' title="'+esc(fullName(r))+'"')+'></i>').join('')+g.no.map(r=>'<i class="dt s"'+(sel==null?'':' title="'+esc(fullName(r))+'"')+'></i>').join('')+g.miss.map(r=>'<i class="dt m"'+(sel==null?'':' title="'+esc(r.name)+' (ยังไม่ส่ง)"')+'></i>').join('')+
   '</span><span class="c">'+(g.has.length+g.no.length)+(X.Ro.length?' / '+(g.has.length+g.no.length+g.miss.length):' คน')+'</span></'+(sel==null?'div':'button')+'>').join(''); }
 function dotLegend(X){return '<div class="dleg">'+(evInUse()?'<span><i class="dt e"></i>ส่งหลักฐานแล้ว</span>':'')+'<span><i class="dt s"></i>ส่งประเด็นแล้ว</span>'+(X.Ro.length?'<span><i class="dt m"></i>ยังไม่ส่ง</span>':'')+'</div>';}
@@ -2167,37 +2173,37 @@ function pvPages(X){
   const v=(n,sm)=>'<span class="pc" data-n="'+n+'">'+n+'</span><small>'+sm+'</small>';
   S.pv.on.forEach(k=>{
     if(k==='sum'){
-      const u=evInUse(), mx=Math.max(1,...X.G.map(g=>g.has.length+g.no.length+g.miss.length)), ds=Math.max(1.5,Math.min(2.9,32/mx-.38)).toFixed(2); let q=0;
+      const u=evInUse(), mx=Math.max(1,...X.G.map(g=>g.has.length+g.no.length+g.miss.length)), ds=Math.max(1.5,Math.min(2.9,30.5/mx-.38)).toFixed(2); let q=0;
       const d=(c,ic)=>'<i class="pd '+c+'" style="--i:'+(q++)+'">'+li(ic)+'</i>';
-      out.push({ic:'flag',t:'ประเด็นท้าทาย PA ปีงบประมาณ '+fy,sub:esc(S.settings.schoolName||''),deco:['target','rocket','bulb'],h:'<div class="two"><div class="an"><div class="num">'+v(X.n,'คน')+'</div><div class="of">'+(know?'ส่งแล้ว จากครูทั้งหมด '+X.tot+' คน':'ส่งประเด็นท้าทายแล้ว')+'</div>'+
+      out.push({ic:'flag',t:'<span class="nw">ประเด็นท้าทาย PA</span> <span class="nw">ปีงบประมาณ '+fy+'</span>',sub:esc(S.settings.schoolName||''),deco:['target','rocket','bulb'],h:'<div class="two"><div class="an"><div class="num">'+v(X.n,'คน')+'</div><div class="of">'+(know?'ส่งแล้ว จากครูทั้งหมด '+X.tot+' คน':'ส่งประเด็นท้าทายแล้ว')+'</div>'+
         (know?'<div class="pvroad"><i style="width:'+pct+'%"></i><b style="left:'+Math.max(9,Math.min(91,pct))+'%">ร้อยละ '+pct+'</b></div>':'')+(u?'<div class="pvchip">'+li('fchk')+'ส่งหลักฐานแล้ว '+X.ev+' คน</div>':'')+'</div>'+
         '<div class="pvp an" style="--i:2;--ds:'+ds+'"><div class="pvleg"><span><i class="pd">'+li('user')+'</i>ส่งประเด็นแล้ว</span>'+(u?'<span><i class="pd e">'+li('user')+'</i>ส่งหลักฐานแล้ว</span>':'')+(X.Ro.length?'<span><i class="pd m">'+li('user')+'</i>ยังไม่ส่ง</span>':'')+'</div>'+
-        X.G.map(g=>{const x=gx(g.g),n=g.has.length+g.no.length;return '<div class="pvr" style="--g:'+x.c+'"><span class="gt">'+li(x.ic)+'</span><span class="gn">'+esc(g.g)+'</span><span class="ds">'+g.has.map(()=>d('e',x.ic)).join('')+g.no.map(()=>d('',x.ic)).join('')+g.miss.map(()=>d('m',x.ic)).join('')+'</span><span class="gc'+(n?'':' z')+'">'+n+(X.Ro.length?' / '+(n+g.miss.length):'')+' คน</span></div>';}).join('')+'</div></div>'});
+        X.G.map(g=>{const x=gx(g.g),n=g.has.length+g.no.length;return '<div class="pvr" style="--g:'+x.c+'"><span class="gt">'+li(x.ic)+'</span><span class="gn">'+lineHTML(g.g)+'</span><span class="ds">'+g.has.map(()=>d('e',x.ic)).join('')+g.no.map(()=>d('',x.ic)).join('')+g.miss.map(()=>d('m',x.ic)).join('')+'</span><span class="gc'+(n?'':' z')+'">'+n+(X.Ro.length?' / '+(n+g.miss.length):'')+' คน</span></div>';}).join('')+'</div></div>'});
     }
     if(k==='lv'){
       const a=[['ครูผู้ช่วย','up','#5b6170',R.filter(isAssistRec).length,'']].concat(S.options.standings.map(x=>{const z=ST_IC[x]||['star','#1864ab'];return [x,z[0],z[1],R.filter(r=>r.standing===x&&!isAssistRec(r)).length,STANDING_RANK[x]||''];})), m=Math.max(1,...a.map(x=>x[3]));
-      out.push({ic:'award',t:'วิทยฐานะและระดับที่คาดหวัง',sub:'ครูที่ส่งประเด็นท้าทายแล้ว '+X.n+' คน',deco:['trophy','award','star'],h:'<div class="pvlv"><section class="pvf1 an"><h2>'+li('users')+'วิทยฐานะของครู</h2><div class="ls">'+
+      out.push({ic:'award',t:'<span class="nw">วิทยฐานะ</span><span class="nw">และระดับที่คาดหวัง</span>',sub:'ครูที่ส่งประเด็นท้าทายแล้ว '+X.n+' คน',deco:['trophy','award','star'],h:'<div class="pvlv"><section class="pvf1 an"><h2>'+li('users')+'วิทยฐานะของครู</h2><div class="ls">'+
         a.map((x,i)=>'<div class="sr an" style="--g:'+x[2]+';--i:'+(i+1)+'"><span class="gt">'+li(x[1])+'</span><div><div class="t">'+esc(x[0])+(x[4]?' <small>'+x[4]+'</small>':'')+'</div><div class="tr"><i style="width:'+x[3]/m*100+'%"></i></div></div><div class="v">'+v(x[3],'คน')+'</div></div>').join('')+'</div></section>'+
         '<section class="pvf2 an" style="--i:3"><h2>'+li('target')+'ระดับการปฏิบัติที่คาดหวัง</h2><div class="ls">'+S.options.levels.map((x,i)=>{const z=LV_IC[x]||['target','#1864ab'];return '<div class="lvt an" style="--g:'+z[1]+';--i:'+(i+4)+'">'+li(z[0],'bgi')+'<div class="t">'+li(z[0])+esc(x)+'</div><div class="v">'+v(R.filter(r=>r.level===x).length,'คน')+'</div></div>';}).join('')+'</div></section></div>'});
     }
     if(k==='tt') X.G.forEach(g=>{
       const L=sortedRecords(g.has.concat(g.no)); if(!L.length) return; const x=gx(g.g), long=L.some(r=>r.title.length>190), pg=Math.ceil(L.length/(long?4:6)), per=Math.ceil(L.length/pg); let n=0;
       for(let i=0;i<pg;i++){ const p=L.slice(i*per,(i+1)*per);
-        out.push({ic:x.ic,t:(/แนะแนว|กิจกรรม/.test(g.g)?'':'กลุ่มสาระฯ ')+esc(g.g),sub:L.length+' ประเด็นท้าทาย'+(pg>1?' · หน้า '+(i+1)+' จาก '+pg:''),bg:x.c,deco:[x.ic,x.ic,x.ic],h:'<div class="tts'+(p.length<3?' one':'')+'" style="--g:'+x.c+';--gl:'+tint(x.c,.86)+';--gd:'+shade(x.c,.25)+'">'+
+        out.push({ic:x.ic,box:x.c,t:lineHTML(g.g),top:/แนะแนว|กิจกรรม/.test(g.g)?'':'กลุ่มสาระการเรียนรู้',sub:L.length+' ประเด็นท้าทาย'+(pg>1?' · หน้า '+(i+1)+' จาก '+pg:''),deco:[x.ic,x.ic,x.ic],h:'<div class="tts'+(p.length<3?' one':'')+'" style="--g:'+x.c+';--gl:'+tint(x.c,.86)+';--gd:'+shade(x.c,.25)+'">'+
           p.map((r,j)=>'<article class="ttc an" style="--i:'+j+'"><span class="no">'+(++n)+'</span><p>'+phr(r.title)+'</p><div class="mt">'+(S.pv.names?'<span class="nm">'+li('user')+esc(fullName(r))+'</span>':'')+'<span>'+li((LV_IC[r.level]||['target'])[0])+esc(r.level)+'</span></div></article>').join('')+'</div>'}); }
     });
-    if(k==='ev') out.push({ic:'fchk',t:'ความคืบหน้าหลักฐานผลการดำเนินงาน',sub:'จากครูที่ส่งประเด็นแล้ว '+X.n+' คน',deco:['fchk','img','chart'],h:'<div class="two"><div class="an"><div class="num">'+v(X.full,'คน')+'</div><div class="of">เพิ่มหลักฐานครบ 4 หัวข้อแล้ว</div><div class="pvchip">'+li('fchk')+'เริ่มเพิ่มหลักฐานแล้ว '+X.ev+' คน</div></div><div class="evs">'+
+    if(k==='ev') out.push({ic:'fchk',t:'<span class="nw">ความคืบหน้าหลักฐาน</span><span class="nw">ผลการดำเนินงาน</span>',sub:'จากครูที่ส่งประเด็นแล้ว '+X.n+' คน',deco:['fchk','img','chart'],h:'<div class="two"><div class="an"><div class="num">'+v(X.full,'คน')+'</div><div class="of">เพิ่มหลักฐานครบ 4 หัวข้อแล้ว</div><div class="pvchip">'+li('fchk')+'เริ่มเพิ่มหลักฐานแล้ว '+X.ev+' คน</div></div><div class="evs">'+
       EV_DEF.map((d,i)=>{const z=EV_IC[d.k],n=R.filter(r=>evDone(E[r.id],d.k)).length,C=2*Math.PI*42;return '<div class="evt an" style="--g:'+z[1]+';--i:'+(i+1)+'"><div class="rg"><svg class="r" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#eceae5" stroke-width="13"/>'+(n?'<circle cx="50" cy="50" r="42" fill="none" stroke="'+z[1]+'" stroke-width="13" stroke-dasharray="'+(C*n/Math.max(1,X.n)).toFixed(1)+' '+C.toFixed(1)+'"/>':'')+'</svg>'+li(z[0])+'</div><div><div class="t">'+EV_SHORT[d.k]+'</div><div class="v">'+v(n,'คน')+'</div></div></div>';}).join('')+'</div></div>'});
   });
-  return out.length?out:[{ic:'flag',t:'ประเด็นท้าทาย PA ปีงบประมาณ '+fy,sub:'',deco:['target'],h:'<div class="of">ยังไม่มีข้อมูลสำหรับหน้าที่เลือก</div>'}];
+  return out.length?out:[{ic:'flag',t:'<span class="nw">ประเด็นท้าทาย PA</span> <span class="nw">ปีงบประมาณ '+fy+'</span>',sub:'',deco:['target'],h:'<div class="of">ยังไม่มีข้อมูลสำหรับหน้าที่เลือก</div>'}];
 }
 function drawPresent(X,enter){
   const P=pvPages(X), n=P.length, d=$('present'); S.pvI=Math.max(0,Math.min(n-1,S.pvI||0)); const p=P[S.pvI];
-  ['--sbg','--sink','--spop'].forEach((k,i)=>p.bg?d.style.setProperty(k,[p.bg,'#ffffff','#ffffff'][i]):d.style.removeProperty(k)); d.classList.toggle('light',!p.bg&&inkOn(S.T.header)!=='#ffffff');
+  d.classList.toggle('light',inkOn(S.T.header)!=='#ffffff');
   d.classList.remove('enter');
-  d.innerHTML='<div class="deco">'+(p.deco||[]).map(k=>li(k)).join('')+'</div><button class="hbtn x" style="color:#1f2430" onclick="presentOff()">✕ ปิด</button><div class="pvh"><span class="tile">'+li(p.ic)+'</span><div><h1>'+p.t+'</h1>'+(p.sub?'<small>'+p.sub+'</small>':'')+'</div></div><div class="pvbody">'+p.h+'</div>'+
+  d.innerHTML='<div class="deco">'+(p.deco||[]).map(k=>li(k)).join('')+'</div><button class="hbtn x" style="color:#1f2430" onclick="presentOff()">✕ ปิด</button><div class="pvh'+(p.box?' box" style="--g:'+p.box:'')+'"><div class="hb"><span class="tile">'+li(p.ic)+'</span><div class="ht">'+(p.top?'<small>'+p.top+'</small>':'')+'<h1>'+p.t+'</h1>'+(p.sub&&!p.box?'<small>'+p.sub+'</small>':'')+'</div></div>'+(p.box?'<span class="cnt2">'+p.sub+'</span>':'')+'</div><div class="pvbody">'+p.h+'</div>'+
     '<div class="pvf"><span>ข้อมูลล่าสุด '+thDate(S.lastFetch)+' · อัปเดตอัตโนมัติ</span>'+(n>1?(n<=16?'<span class="pvpips" aria-hidden="true">'+P.map((_,i)=>'<i class="'+(i===S.pvI?'on':'')+'"></i>').join('')+'</span>':'')+'<span class="pvn"><button class="hbtn" aria-label="หน้าก่อนหน้า" onclick="pvGo(-1)"'+(S.pvI?'':' disabled')+'>←</button>'+(S.pvI+1)+' / '+n+'<button class="hbtn" aria-label="หน้าถัดไป" onclick="pvGo(1)"'+(S.pvI<n-1?'':' disabled')+'>→</button></span>':'')+'</div>';
-  pvFit();
+  pvHead(); pvFit();
   if(enter){ void d.offsetWidth; d.classList.add('enter'); pvCount(); }
 }
 /* ย่อเนื้อหาให้พอดีจอเมื่อข้อความยาว */
@@ -2207,7 +2213,13 @@ function pvFit(){
   while(k>.55&&(c.scrollHeight>b.clientHeight+1||c.offsetHeight>b.clientHeight+1||c.scrollWidth>b.clientWidth+1)){ k-=.04; b.style.setProperty('--u',(u*k).toFixed(3)+'px'); }
   if(k<=.55) b.style.overflow='auto';
 }
-addEventListener('resize',()=>{ if($('present')) pvFit(); });
+/* หัวเรื่อง: ย่อให้อยู่บรรทัดเดียวก่อน ถ้ายังไม่พอค่อยขึ้นบรรทัดที่ 2 ตรงช่องว่างระหว่างคำ */
+function pvHead(){
+  const h=document.querySelector('#present h1'); if(!h) return; const over=()=>h.scrollWidth>h.parentNode.clientWidth+1||document.querySelector('.pvh .hb').scrollWidth>document.querySelector('.pvh').clientWidth+1;
+  h.style.whiteSpace='nowrap'; let k=1; h.style.setProperty('--k',k); while(over()&&k>.7){ k-=.04; h.style.setProperty('--k',k.toFixed(2)); }
+  if(over()){ h.style.whiteSpace='normal'; h.style.setProperty('--k',.82); }
+}
+addEventListener('resize',()=>{ if($('present')){ pvHead(); pvFit(); } });
 function pvCount(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches) return; const t0=performance.now();
   document.querySelectorAll('#present .pc').forEach(e=>{const to=+e.dataset.n; if(!to) return; (function f(t){const k=Math.min(1,Math.max(0,t-t0)/1000); e.textContent=Math.round(to*(1-Math.pow(1-k,3))); if(k<1&&e.isConnected) requestAnimationFrame(f);})(t0);});

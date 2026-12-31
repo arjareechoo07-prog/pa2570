@@ -865,6 +865,37 @@ body #present .pvb:disabled{background:rgba(255,255,255,.2);color:#fff;border-co
 }
 /* หน้าใส่รหัสรายงาน: แท็บอยู่กลาง ตรงกับการ์ดรหัสผ่าน */
 body.ui-path:not(.hd-rep) .tabs-wrap.rep .tabs-in{text-align:center}
+
+/* รายงาน: โดนัทวิทยฐานะ/ระดับการปฏิบัติ + แถบค้นหา */
+.filters .ft{display:none}
+body.hd-rep .filters .ft{display:block}
+#mixWrap .dn svg{transform:none!important}#mixWrap .dn .arc{cursor:pointer;outline:none}#mixWrap .dn .arc:hover,#mixWrap .dn .arc:focus-visible{stroke-width:22}
+#mixWrap .dn .nums{pointer-events:none}#mixWrap .dn .nums text{fill:#fff;font:700 7px Kanit,sans-serif;text-anchor:middle;dominant-baseline:central}
+#mixWrap .dn .ct{pointer-events:none}#mixWrap .dn .ct.one b{font-size:34px}#mixWrap .dn .ct.one b small{font-size:.45em}#mixWrap .dn .ct.one span{color:inherit;font-weight:700}#mixWrap .dn .ct em{font-style:normal;font-size:13px;line-height:1.25;max-width:58%;text-align:center}
+@media (min-width:941px){body.hd-rep #mixWrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#mixWrap .mx .mxt{gap:8px}#mixWrap .mx .mxt button{padding-top:8px;padding-bottom:8px}
+body.hd-rep .filters{background:var(--header);padding:0 16px 16px;gap:12px;box-shadow:0 8px 22px rgba(20,20,60,.22);border-top:6px solid var(--a)}
+body.hd-rep .filters .ft{flex:1 1 100%;color:#fff;font:700 21px Kanit,sans-serif;padding:10px 2px 0}
+body.hd-rep .filters .ctl{font-size:18px;font-weight:600;padding:13px 16px;border:3px solid #fff;background-color:#fff}
+body.hd-rep .filters .ctl:focus,body.hd-rep .filters .ctl:hover{border-color:#ffd43b}
+body.hd-rep .filters .search{border-color:#ffd43b}
+body.hd-rep .filters .seg{padding:5px;background:#fff}
+body.hd-rep .filters .seg button{font-size:17px;padding:9px 16px}
+body.hd-rep .filters .seg button.on{background:#ffd43b;color:#1f2553}
+@media (max-width:620px){#mixWrap .mx .mxt{grid-template-columns:1fr}#mixWrap .mx .mxt button{grid-template-columns:auto 1fr auto;gap:12px}#mixWrap .mx .mxt .v{grid-column:auto;font-size:28px}}
+#mixWrap .dn .nums text.pc{font-size:4.8px;font-weight:600}
+#mixWrap .mx{background:#fdf6ec!important}#mixWrap .mx .ct{color:#1f2553}
+#mixWrap .mx .mxt button{background:#fff!important;color:#1f2553!important;border:2px solid color-mix(in srgb,var(--g) 30%,#fff)!important;border-left:12px solid var(--g)!important}
+#mixWrap .mx .mxt button *{color:inherit!important}
+#mixWrap .mx .mxt button svg,#mixWrap .mx .mxt button .v{color:var(--g)!important}
+#mixWrap .mx .mxt button.on{box-shadow:0 0 0 3px var(--g)!important}
+#mixWrap .mx>h3{background:#1f2553!important;color:#fff!important}#mixWrap .mx.v>h3{background:#b43a80!important;color:#fff!important}
+#mixWrap .mx:not(.v) .nums g[style*="9cc4ee"] text{fill:#0f1740}
+#mixWrap .mx:not(.v) .mxt button[style*="9cc4ee"] svg,#mixWrap .mx:not(.v) .mxt button[style*="9cc4ee"] .v{color:#3f6f9f!important}
+#mixWrap .mx>h3 .nw{white-space:nowrap;display:inline-block}
+#mixWrap .mx.v .nums g[style*="dd8cbb"] text{fill:#3d0a29}
+#mixWrap .mx.v .mxt button[style*="dd8cbb"] svg,#mixWrap .mx.v .mxt button[style*="dd8cbb"] .v{color:#a8467c!important}
+@media (max-width:620px){#mixWrap .mx>h3 small{display:none}}
 </style>
 </head>
 <body>
@@ -2276,15 +2307,28 @@ function renderDots(){
 }
 /* วิทยฐานะ + ระดับที่คาดหวัง (กดเพื่อกรองรายชื่อด้านล่าง) */
 function renderMix(){
-  const R=S.records, n=R.length, fs=$('fStanding').value, fl=$('fLevel').value;
-  const a=[['ครูผู้ช่วย','up','#5b6170',R.filter(isAssistRec).length,'','__assist']].concat(S.options.standings.map(x=>{const z=ST_IC[x]||['star','#1864ab'];return [x,z[0],z[1],R.filter(r=>r.standing===x&&!isAssistRec(r)).length,STANDING_RANK[x]||'',x];})), m=Math.max(1,...a.map(x=>x[3]));
-  const L=S.options.levels.map(x=>{const z=LV_IC[x]||['target','#1864ab'];return {x:x,ic:z[0],c:z[1],n:R.filter(r=>r.level===x).length};}), C=2*Math.PI*39; let off=0;
-  const arcs=L.filter(l=>l.n).map((l,_,q)=>{const w=C*l.n/Math.max(1,n), g=q.length>1?1.2:0, h='<circle cx="50" cy="50" r="39" fill="none" stroke="'+l.c+'" stroke-width="18" stroke-dasharray="'+Math.max(.6,w-g).toFixed(2)+' '+C.toFixed(2)+'" stroke-dashoffset="'+(-off-g/2).toFixed(2)+'"><title>'+esc(l.x)+' '+l.n+' คน</title></circle>'; off+=w; return h;}).join('');
-  $('mixWrap').innerHTML='<section class="mx"><h3>'+li('users')+'วิทยฐานะของครู<small>'+n+' คน</small></h3><div class="mxr">'+
-    a.map(x=>'<button type="button" class="'+(fs===x[5]?'on':'')+'" aria-pressed="'+(fs===x[5])+'" style="--g:'+x[2]+'" data-f="fStanding" data-v="'+esc(x[5])+'" onclick="mixPick(this)"><span class="gt">'+li(x[1])+'</span><span><span class="t">'+esc(x[0])+(x[4]?' <small>'+x[4]+'</small>':'')+'</span><span class="tr"><i style="width:'+x[3]/m*100+'%"></i></span></span><span class="v">'+x[3]+'<small>คน</small></span></button>').join('')+'</div></section>'+
-    '<section class="mx v"><h3>'+li('target')+'ระดับที่คาดหวัง<small>'+n+' คน</small></h3><div class="mxd"><div class="dn"><svg viewBox="0 0 100 100" role="img" aria-label="สัดส่วนระดับที่คาดหวัง"><circle cx="50" cy="50" r="39" fill="none" stroke="#eceae5" stroke-width="18"/>'+arcs+'</svg><div class="ct"><b>'+n+'</b><span>คน</span></div></div><div class="mxt">'+
-    L.map(l=>'<button type="button" class="'+(fl===l.x?'on':'')+'" aria-pressed="'+(fl===l.x)+'" style="--g:'+l.c+'" data-f="fLevel" data-v="'+esc(l.x)+'" onclick="mixPick(this)">'+li(l.ic)+'<span class="t">'+lineHTML(l.x)+'<small>ร้อยละ '+(n?Math.round(l.n/n*100):0)+'</small></span><span class="v">'+l.n+'<small>คน</small></span></button>').join('')+'</div></div></section>';
+  const R=S.records, n=R.length, fs=$('fStanding').value, fl=$('fLevel').value, pc=v=>n?Math.round(v/n*100):0;
+  const A=[['ครูผู้ช่วย','up','#5b6170',R.filter(isAssistRec).length,'','__assist']].concat(S.options.standings.map(x=>{const z=ST_IC[x]||['star','#1864ab'];return [x,z[0],z[1],R.filter(r=>r.standing===x&&!isAssistRec(r)).length,STANDING_RANK[x]||'',x];})).map(x=>({x:x[0],ic:x[1],c:x[2],n:x[3],sub:x[4],v:x[5]}));
+  A.forEach((d,i)=>d.c=['#9cc4ee','#3f86cc','#2a5cbd','#233589','#0f1740'][i]||d.c);
+  const L=S.options.levels.map(x=>{const z=LV_IC[x]||['target','#1864ab'];return {x:x,ic:z[0],c:z[1],n:R.filter(r=>r.level===x).length,sub:'',v:x};});
+  L.forEach((d,i)=>d.c=['#dd8cbb','#bd4a8c','#932766','#54103a'][i]||d.c);
+  const donut=(D,label)=>{const C=2*Math.PI*39, q=D.filter(d=>d.n).length; let off=0, arcs='', nums='';
+    D.filter(d=>d.n).forEach(d=>{const w=C*d.n/Math.max(1,n), g=q>1?1.2:0, m=(off+w/2)/C*2*Math.PI-Math.PI/2;
+      arcs+='<circle class="arc" tabindex="0" role="button" cx="50" cy="50" r="39" fill="none" stroke="'+d.c+'" stroke-width="20" stroke-dasharray="'+Math.max(.6,w-g).toFixed(2)+' '+C.toFixed(2)+'" stroke-dashoffset="'+(-off-g/2).toFixed(2)+'" transform="rotate(-90 50 50)" data-n="'+d.n+'" data-p="'+pc(d.n)+'" data-t="'+esc(d.x)+'" data-c="'+d.c+'" onclick="arcShow(this)" onmouseenter="arcShow(this)" onfocus="arcShow(this)" onmouseleave="arcHide(this)"><title>'+esc(d.x)+' '+d.n+' คน ร้อยละ '+pc(d.n)+'</title></circle>';
+      const tx=(50+39*Math.cos(m)).toFixed(2), ty=50+39*Math.sin(m), two=w>=17;
+      if(w>=6) nums+='<g style="--g:'+d.c+'"><text x="'+tx+'" y="'+(ty-(two?2.6:0)).toFixed(2)+'">'+d.n+'</text>'+(two?'<text class="pc" x="'+tx+'" y="'+(ty+4).toFixed(2)+'">'+pc(d.n)+'%</text>':'')+'</g>';
+      off+=w;});
+    return '<div class="dn"><svg viewBox="0 0 100 100" role="img" aria-label="'+label+'"><circle cx="50" cy="50" r="39" fill="none" stroke="#eceae5" stroke-width="20"/>'+arcs+'<g class="nums">'+nums+'</g></svg><div class="ct" data-n="'+n+'"><b>'+n+'</b><span>คน</span></div></div>';};
+  const bars=(D,f,cur)=>'<div class="mxt">'+D.map(d=>'<button type="button" class="'+(cur===d.v?'on':'')+'" aria-pressed="'+(cur===d.v)+'" style="--g:'+d.c+'" data-f="'+f+'" data-v="'+esc(d.v)+'" onclick="mixPick(this)">'+li(d.ic)+'<span class="t">'+(d.sub?esc(d.x):lineHTML(d.x))+'<small>'+(d.sub?d.sub+' · ':'')+'ร้อยละ '+pc(d.n)+'</small></span><span class="v">'+d.n+'<small>คน</small></span></button>').join('')+'</div>';
+  const card=(cls,ic,title,D,f,cur)=>'<section class="mx'+cls+'"><h3>'+li(ic)+title+'<small>แตะแถบเพื่อคัดกรอง</small></h3><div class="mxd">'+donut(D,'สัดส่วน'+title.replace(/<[^>]*>/g,''))+bars(D,f,cur)+'</div></section>';
+  $('mixWrap').innerHTML=card('','users','วิทยฐานะของครู',A,'fStanding',fs)+card(' v','target','<span><span class="nw">ระดับการปฏิบัติ</span><span class="nw">ที่คาดหวัง</span></span>',L,'fLevel',fl);
+  const F=document.querySelector('.filters'); if(F&&!F.querySelector('.ft')) F.insertAdjacentHTML('afterbegin','<div class="ft">🔎 ค้นหาและคัดกรองรายชื่อครู</div>');
 }
+function arcShow(a){
+  const ct=a.closest('.dn').querySelector('.ct'), d=a.dataset; ct.classList.add('one'); ct.style.color=d.c;
+  ct.innerHTML='<b>'+d.n+'<small> คน</small></b><span>ร้อยละ '+d.p+'</span><em>'+lineHTML(d.t)+'</em>';
+}
+function arcHide(a){ const ct=a.closest('.dn').querySelector('.ct'); ct.classList.remove('one'); ct.style.color=''; ct.innerHTML='<b>'+ct.dataset.n+'</b><span>คน</span>'; }
 function mixPick(b){
   const f=$(b.dataset.f), on=f.value===b.dataset.v; f.value=on?'':b.dataset.v; S.animList=true; renderList(); renderMix();
   toast(on?'แสดงรายชื่อทั้งหมด':'กรองรายชื่อ: '+(b.dataset.v==='__assist'?'ครูผู้ช่วย':b.dataset.v));

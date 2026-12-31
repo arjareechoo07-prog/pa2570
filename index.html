@@ -494,6 +494,150 @@ footer{text-align:center;padding:22px 16px 30px;color:#6b7390;font-family:'Kanit
 .evd h4{font-family:'Kanit';margin:16px 0 6px;color:var(--header)}
 .evd .txt{white-space:pre-line;background:#faf8fc;border-radius:12px;padding:10px 12px;line-height:1.7}
 @media (max-width:720px){.ev-teaser{padding:16px}.ev-blk{padding:14px}}
+
+/* ================= แบบหน้าตา "เส้นทาง PA" (เปิด-ปิดได้ในหน้าผู้ดูแล) ================= */
+.pth-only,#pathHero,#repHero,#pathWrap,#dotsWrap{display:none}
+body.ui-path .pth-only{display:inline-flex}
+body.hd-path .hero,body.hd-rep .hero,body.hd-path .doodle,body.hd-rep .doodle,body.hd-path .spark,body.hd-rep .spark,body.hd-path .fx,body.hd-rep .fx{display:none}
+body.hd-path .hdr{padding-bottom:0}body.hd-rep .hdr{padding-bottom:30px}
+body.hd-path #pathHero,body.hd-rep #repHero{display:block;position:relative;z-index:2}
+body.on-path #pathWrap{display:grid}
+body.on-path #formBanner,body.on-path #formClosed,body.on-path #paForm{display:none!important}
+body.on-path .form-wrap,body.on-path .tabs-in{max-width:1240px}
+body.path-edit #evWrap{display:none}
+#pathHero h1,#repHero h1{margin:0;font-weight:800;color:var(--pop);line-height:1.3;font-size:clamp(30px,3.6vw,56px)}
+.ph-in{max-width:1240px;margin:0 auto}
+.ph-top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:26px}
+.ph-hi{font-size:clamp(16px,1.2vw,20px);margin:0}
+.ph-next{display:flex;align-items:center;gap:14px;background:#fff;color:var(--ink);border-radius:20px;padding:10px 20px;line-height:1.45}
+.ph-next b.n{font-family:'Kanit';font-weight:800;font-size:36px;line-height:1.1;color:var(--ink)}
+.road{position:relative;height:310px;margin-top:24px}
+.hdr.light .hill{opacity:.4}
+.road>svg.rd{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.road path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.hill{position:absolute;left:0;right:0;bottom:0;width:100%;height:120px;z-index:0}
+.road .flow{animation:pflow 1.6s linear infinite}
+@keyframes pflow{to{stroke-dashoffset:-56}}
+.stn{position:absolute;transform:translate(-50%,-36px);border:0;background:none;padding:0;cursor:pointer;color:var(--header-ink);width:150px;display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:600;font-size:18px;line-height:1.3}
+.stn .bx{width:72px;height:72px;border-radius:24px;display:grid;place-items:center;background:var(--header);color:var(--header-ink);box-shadow:inset 0 0 0 4px var(--shade);transition:transform .2s}
+.stn:hover .bx{transform:translateY(-5px)}
+.stn.done .bx{background:var(--a);color:var(--ka)}.stn.now .bx{background:var(--l);color:var(--kl)}
+.stn.sel .bx{box-shadow:0 0 0 5px #fff,0 0 0 8px var(--shade)}
+.stn:focus-visible,.pbtn:focus-visible{outline:4px solid var(--a);outline-offset:4px;border-radius:18px}
+.ic{fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;display:block}
+.stn .ic{width:34px;height:34px}
+.pin{position:absolute;width:40px;height:48px;transform:translate(-50%,-92px);animation:pbob 2s ease-in-out infinite}
+@keyframes pbob{0%,100%{margin-top:0}50%{margin-top:-9px}}
+.flag{position:absolute;width:54px;height:58px;transform:translate(26px,-84px)}
+.flag .wv{animation:pwave 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:left center}
+@keyframes pwave{0%,100%{transform:skewY(0)}50%{transform:skewY(-8deg)}}
+#pathWrap{grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;margin-top:8px}
+#pathMain{min-width:0}#pathSide{display:grid;gap:18px;min-width:0}
+#evSlot #evWrap>*{margin-top:0}
+.mine{padding:26px 28px;border-top-width:12px}
+.mine{animation:none}.mine:hover{transform:none}
+.mine .pc-av{width:62px;height:62px;border-radius:20px;font-size:32px}
+.mine .pc-name{font-size:clamp(21px,1.6vw,27px)}
+.mine .tg{font-size:15px;padding:3px 14px}
+.mine .pc-title{font-size:clamp(18px,1.35vw,22px);padding:16px 20px}
+.mine .pc-out{grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-top:14px}
+.mine .pc-out .o{cursor:default;padding:14px 18px}.mine .pc-out .o b{font-size:16px}
+.mine .pc-out .o div{display:block;font-size:var(--fs)}
+.pact{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.pbox{border-radius:24px;padding:22px 24px;background:#fff;box-shadow:0 1px 2px rgba(20,20,40,.05),0 8px 26px rgba(20,20,40,.06)}
+.pbox.l{background:var(--l);color:var(--kl);box-shadow:none}
+.pbox h3{margin:0 0 4px;font-size:21px;font-weight:700;line-height:1.35}
+.pbox p{margin:0 0 12px;line-height:1.65}
+.pbox .big{font-family:'Kanit';font-weight:800;font-size:28px;line-height:1.35}
+.ck{display:flex;align-items:center;gap:12px;width:100%;border:0;text-align:left;background:#fff;color:var(--ink);border-radius:14px;padding:11px 14px;margin-top:8px;font-weight:500;cursor:pointer;font-size:var(--fs)}
+.ck i{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;box-shadow:inset 0 0 0 2.5px #8b8577;color:#fff}
+.ck i svg{width:15px;height:15px;opacity:0}.ck.on i{background:var(--header);color:var(--header-ink);box-shadow:none}.ck.on i svg{opacity:1}
+.ck small{margin-left:auto;color:var(--ink-2);white-space:nowrap}
+.pbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:26px;background:var(--b);color:var(--kb);font-weight:600;cursor:pointer;margin-top:14px;padding:8px 18px;font-size:calc(var(--fs)*1.05);transition:transform .15s}
+.pbtn:hover{transform:translateY(-2px)}
+.lk{border:0;background:none;color:var(--ink-2);text-decoration:underline;cursor:pointer;padding:6px;font-weight:400;font-size:var(--fs-sm)}
+/* การ์ดความสำเร็จ */
+.ach{position:relative;overflow:hidden;background:var(--header);color:var(--header-ink);border-radius:28px;max-width:620px;margin:0 auto;padding:26px 34px 120px;text-align:center}
+.ach>*{position:relative}
+.ach .bg{position:absolute;inset:0;width:100%;height:100%}
+.ach .sch{display:flex;align-items:center;justify-content:center;gap:12px;font-family:'Kanit';font-weight:500;font-size:clamp(14px,2.6vw,19px)}
+.ach .sch span{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}.ach .sch img{height:42px;width:auto}
+.ach .medal{border:0;background:none;padding:0;cursor:pointer;width:min(220px,56vw);display:block;margin:4px auto 0}
+.ach .medal svg{display:block;width:100%;height:auto}
+.ach .medal.pop svg{animation:mpop .8s ease-out}
+@keyframes mpop{0%{transform:scale(.3) rotate(-25deg)}60%{transform:scale(1.12) rotate(6deg)}100%{transform:none}}
+.ach .ray{animation:rot 26s linear infinite;transform-origin:150px 150px}
+.ach .tw{animation:ptw 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ptw{0%,100%{transform:scale(1)}50%{transform:scale(.35)}}
+.ach .cf{animation:pfall 5s linear infinite}
+@keyframes pfall{0%{transform:translateY(-120px);opacity:0}12%,85%{opacity:1}100%{transform:translateY(240px);opacity:0}}
+.ach h2{margin:0;font-weight:800;color:var(--pop);font-size:clamp(34px,7.4vw,56px);line-height:1.35}
+.ach .in{background:#fff;color:var(--ink);border-radius:26px;padding:20px 22px;margin-top:14px}
+.ach .in .nm{font-family:'Kanit';font-weight:700;font-size:clamp(22px,4.6vw,30px);line-height:1.35}
+.ach .in .tt{font-weight:700;line-height:1.6;margin-top:6px}
+.ach .fr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px;font-weight:600;font-size:clamp(12px,2.6vw,15px);line-height:1.35}
+.ach .fr span{position:relative;width:52px;height:52px;border-radius:17px;display:grid;place-items:center;margin:0 auto 6px}.ach .fr .ic{width:27px;height:27px}
+.ach .fr em{position:absolute;right:-7px;top:-7px;width:23px;height:23px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px #fff}.ach .fr em svg{width:13px;height:13px}
+.ach .rdw{position:absolute;left:0;right:0;bottom:0;width:100%;height:110px}
+.ach .ft{position:absolute;left:0;right:0;bottom:10px;font-size:14px}
+.ach.lock{filter:grayscale(.9);opacity:.45}
+/* รายงาน ผอ. */
+.rh{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap;padding-top:22px}
+.rh .num{font-family:'Kanit';font-weight:800;font-size:clamp(56px,6vw,96px);line-height:1.1}.rh .num small{font-size:.42em;font-weight:700}
+.rh .tl{display:grid;grid-template-columns:repeat(3,minmax(120px,1fr));gap:12px}
+.rh .tl div{border-radius:20px;padding:12px 20px;line-height:1.4}.rh .tl b{display:block;font-family:'Kanit';font-weight:800;font-size:34px;line-height:1.2}
+body.hd-rep #dotsWrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start;margin-bottom:18px}
+body.hd-rep .rep-head h2{font-size:22px}
+body.hd-rep #kpis{display:block}body.hd-rep #kpis .kpi:not(:nth-child(3)){display:none}
+body.hd-rep #kpis .kpi{min-height:0}body.hd-rep #kpis .k-v{font-size:16px}
+body.hd-rep #kpis .k-st{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+body.hd-rep .charts{grid-template-columns:1fr}body.hd-rep .charts .panel:first-child{display:none}
+body.hd-rep .charts .chart-box{height:280px}
+.dleg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:var(--fs-sm);margin:0 0 10px}
+.dleg span{display:inline-flex;align-items:center;gap:8px}
+.dt{display:inline-block;width:22px;height:22px;border-radius:50%;flex:none}
+.dt.e{background:var(--b)}.dt.s{background:var(--dots)}.dt.m{box-shadow:inset 0 0 0 2.5px #8b8577;background:#fff}
+.dleg .dt{width:16px;height:16px}
+.drow{display:grid;grid-template-columns:minmax(120px,230px) 1fr auto;gap:14px;align-items:center;width:100%;border:0;background:none;text-align:left;border-radius:16px;padding:11px 14px;cursor:pointer;font-weight:500;line-height:1.35}
+.drow:hover{background:var(--bg)}.drow.on{background:var(--dotbg)}
+.drow .ds{display:flex;flex-wrap:wrap;gap:6px}.drow .c{font-weight:600;white-space:nowrap}
+.nmls{background:#fff;color:var(--ink);border-radius:16px;padding:12px 16px;margin-top:10px;max-height:260px;overflow:auto;line-height:1.75}
+.nmls b{display:block;font-family:'Kanit'}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.cmp>div{border-radius:18px;padding:14px 18px;background:var(--bg);white-space:pre-line;line-height:1.65}
+.cmp>div.r{background:#fff;box-shadow:inset 0 0 0 2.5px var(--b)}
+.cmp b{display:block;font-family:'Kanit';font-weight:600}
+.pv-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 40px 12px 0;font-family:'Kanit'}
+#present{position:fixed;inset:0;z-index:90;background:var(--header);color:var(--header-ink);overflow:auto;padding:3vh 4vw;display:flex;flex-direction:column;gap:2.5vh}
+#present .x{position:absolute;right:24px;top:20px}
+#present h1{margin:0;font-weight:800;font-size:clamp(24px,3.4vw,60px);line-height:1.35;color:var(--pop);padding-right:130px}
+#present .bd{display:grid;grid-template-columns:minmax(260px,.62fr) 1fr;gap:4vw;flex:1;align-items:center}
+#present .num{font-family:'Kanit';font-weight:800;font-size:clamp(80px,13vw,230px);line-height:1}
+#present .of{font-family:'Kanit';font-weight:600;font-size:clamp(22px,2.6vw,46px);line-height:1.4}
+#present .bar{height:20px;border-radius:10px;background:var(--shade);overflow:hidden;margin-top:2vh}#present .bar i{display:block;height:100%;background:var(--a);border-radius:10px}
+#present .gs{background:#fff;color:var(--ink);border-radius:30px;padding:2vh 1.6vw}
+#present .drow{cursor:default;font-size:clamp(15px,1.35vw,26px);padding:.9vh 1vw;grid-template-columns:minmax(120px,15vw) 1fr auto}#present .drow:hover{background:none}
+#present .dt{width:clamp(16px,1.6vw,30px);height:clamp(16px,1.6vw,30px)}
+.uisw{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.uisw label{display:block;border:2.5px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer;line-height:1.5;font-weight:400}
+.uisw label b{display:block;font-weight:600;font-size:17px}.uisw input{position:absolute;opacity:0}
+.uisw label:has(input:checked){border-color:var(--header);box-shadow:4px 4px 0 var(--a)}.uisw label:focus-within{outline:3px solid var(--a);outline-offset:3px}
+@media (max-width:1000px){#pathWrap,body.hd-rep #dotsWrap{grid-template-columns:minmax(0,1fr)}#present .bd{grid-template-columns:1fr}}
+@media (max-width:720px){
+  .road{height:210px}.stn{width:104px;font-size:14px;transform:translate(-50%,-27px);gap:5px}.stn .bx{width:54px;height:54px;border-radius:18px}.stn .ic{width:26px;height:26px}
+  .pin{width:28px;height:34px;transform:translate(-50%,-66px)}.flag{width:38px;height:42px;transform:translate(14px,-64px)}
+  .hill{height:80px}.ph-top{padding-top:18px;gap:10px}.ph-next{width:100%;padding:8px 16px}.ph-next b.n{font-size:28px}
+  .mine{padding:18px 16px}.pbox{padding:18px 16px;border-radius:20px}.pact{display:grid;grid-template-columns:1fr 1fr}.pact .btn{justify-content:center;padding:12px 6px}.pact .btn:first-child{grid-column:1/-1}
+  .ach{padding:20px 14px 104px;border-radius:22px}.ach .in{padding:16px 12px}
+  .rh .tl{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rh .tl div{padding:10px 12px;font-size:14px;border-radius:16px}.rh .tl b{font-size:26px}
+  .drow{grid-template-columns:1fr auto;gap:6px 10px;padding:10px 8px}.drow .ds{grid-column:1/-1;grid-row:2}.dt{width:18px;height:18px}
+  .cmp,.uisw{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.road .flow,.pin,.flag .wv,.ach .ray,.ach .tw,.ach .cf,.ach .medal.pop svg{animation:none}}
+@media print{
+  .pp{font-size:15px;line-height:1.6}.pp h2{font-size:17px;margin:14px 0 4px;break-after:avoid}.pp tr{break-inside:avoid}.pp table{width:100%;border-collapse:collapse;margin-top:8px}
+  .pp td,.pp th{border:1px solid #555;padding:6px 9px;vertical-align:top;text-align:left;white-space:pre-line}.pp th{width:170px;background:#eee;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
@@ -546,6 +690,8 @@ footer{text-align:center;padding:22px 16px 30px;color:#6b7390;font-family:'Kanit
     </div>
     <div class="meta" id="meta"></div>
   </div>
+  <div id="pathHero"></div>
+  <div id="repHero"></div>
 </header>
 
 <!-- ===================== TABS ===================== -->
@@ -559,6 +705,7 @@ footer{text-align:center;padding:22px 16px 30px;color:#6b7390;font-family:'Kanit
 <main class="wrap">
   <!-- ===================== FORM ===================== -->
   <section id="view-form" class="form-wrap">
+    <div id="pathWrap"><div id="pathMain"><div id="pathCard"></div><div id="evSlot"></div></div><aside id="pathSide"></aside></div>
     <div id="formBanner"></div>
     <div id="formClosed" class="sec closed-card hidden">
       <div class="big">🔒</div>
@@ -683,10 +830,13 @@ footer{text-align:center;padding:22px 16px 30px;color:#6b7390;font-family:'Kanit
         </div>
         <div class="acts">
           <button class="btn btn-pri" onclick="printReport()">🖨️ พิมพ์รายงาน</button>
+          <button class="btn btn-sec pth-only" onclick="present()">🖥️ โหมดนำเสนอ</button>
+          <button class="btn btn-sec pth-only" onclick="downloadXls(this)">📗 ดาวน์โหลด Excel</button>
           <button class="btn btn-sec" onclick="openTheme()">🎨 ธีมสี</button>
           <button class="btn btn-sec" onclick="repLogout()">ออกจากหน้ารายงาน</button>
         </div>
       </div>
+      <div id="dotsWrap"></div>
       <div class="kpis" id="kpis"></div>
       <div class="charts">
         <div class="panel"><h3 class="sec-t bgH">จำนวนครูที่ส่งข้อมูล แยกตามกลุ่มสาระการเรียนรู้</h3><div class="chart-box"><canvas id="chGroup"></canvas></div></div>
@@ -846,6 +996,7 @@ function thDate(s,sec){
   if(m[4]) o+=' '+m[4]+':'+m[5]+(sec&&m[6]?':'+m[6]:'')+(sec?'':' น.');
   return o;
 }
+function nowLocal(){const d=new Date();return todayStr()+' '+d.toTimeString().slice(0,8);}
 function thDateLong(s){const m=String(s||'').match(/(\d{4})-(\d{2})-(\d{2})/); return m?(+m[3])+' '+TH_F[+m[2]-1]+' '+(+m[1]+543):'';}
 function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function toast(msg,err){const t=$('toast');t.textContent=msg;t.className='toast show'+(err?' err':'');clearTimeout(t._t);t._t=setTimeout(()=>t.className='toast',3200);}
@@ -859,9 +1010,9 @@ function driveImg(u){if(!u) return '';const m=String(u).match(/(?:\/d\/|id=)([\w
 function logoSrc(){return driveImg(S.settings.logoUrl)||LOGO;}
 function fullName(r){return (r.prefix||'')+(r.name||'');}
 function store(k,v){try{ if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v);}catch(e){return null;}}
-function copyText(txt){
-  const fb=()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('คัดลอกลิงก์แล้ว');}catch(e){toast('คัดลอกไม่สำเร็จ กรุณาคัดลอกเอง',true);}ta.remove();};
-  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(()=>toast('คัดลอกลิงก์แล้ว'),fb); else fb();
+function copyText(txt,msg){ msg=msg||'คัดลอกลิงก์แล้ว';
+  const fb=()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast(msg);}catch(e){toast('คัดลอกไม่สำเร็จ กรุณาคัดลอกเอง',true);}ta.remove();};
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(()=>toast(msg),fb); else fb();
 }
 function beep(){
   try{const C=window.AudioContext||window.webkitAudioContext;if(!C) return;const ac=new C();
@@ -880,6 +1031,8 @@ function getParams(){
 }
 function initFx(){
   const f=$('paForm'); if(f){ const u=()=>requestAnimationFrame(updStepper); f.addEventListener('input',u); f.addEventListener('click',()=>setTimeout(updStepper,30)); f.addEventListener('change',u); }
+  let dt; const sv=()=>{clearTimeout(dt);dt=setTimeout(saveDraft,700);}; if(f){f.addEventListener('input',sv);f.addEventListener('click',sv);f.addEventListener('change',sv);}
+  let et; $('evWrap').addEventListener('input',e=>{ if(e.target.classList.contains('ev-t')){clearTimeout(et);et=setTimeout(keepDraftEv,700);} });
   placeStepper(); addEventListener('resize',placeStepper); updStepper(); renderEv();
 }
 async function init(){
@@ -924,6 +1077,7 @@ function renderShell(){
   $('paForm').classList.toggle('hidden',closed);
   $('closedMsg').textContent=S.closedMsg||'';
   $('repTabIc').textContent=S.repKey?'📊':'🔒';
+  syncUi();
 }
 function renderMeta(){
   const st=S.settings, tot=+st.totalTeachers||0;
@@ -963,7 +1117,7 @@ async function refreshData(manual){
   try{
     if(S.repKey){
       const d=await api('getReport',S.repKey);
-      S.records=d.records; S.evidence=d.evidence||{}; S.count=d.records.length; S.lastFetch=d.now;
+      S.records=d.records; S.evidence=d.evidence||{}; S.roster=d.roster||''; S.count=d.records.length; S.lastFetch=d.now;
       if(S.view==='report') renderReport();
     }else{
       const d=await api('getStats'); S.count=d.count; S.lastFetch=d.now;
@@ -982,6 +1136,7 @@ function showView(v){
   $('view-report').classList.toggle('hidden',v!=='report');
   $('tabsWrap').classList.toggle('rep',v==='report');
   const vw=$('view-'+v); vw.classList.remove('view-in'); void vw.offsetWidth; vw.classList.add('view-in');
+  syncUi();
   if(v==='report') renderRepState(); else setTimeout(()=>{placeStepper();updStepper();},50);
   const top=$('tabsWrap').offsetTop; if(window.scrollY>top) window.scrollTo({top:top,behavior:'smooth'});
 }
@@ -1145,12 +1300,12 @@ async function sendForm(){
     }
     if(S.editToken){
       await api('updateByToken',S.editToken,payload);
-      S.editRec=Object.assign({},S.editRec||{},d); beep(); confetti(); successModal('บันทึกการแก้ไขเรียบร้อยแล้ว',S.baseUrl+'?edit='+S.editToken,d);
+      S.editRec=Object.assign({},S.editRec||{},d,{updated:nowLocal()}); S.pathEdit=false; syncUi(); beep(); confetti(); successModal('บันทึกการแก้ไขเรียบร้อยแล้ว',S.baseUrl+'?edit='+S.editToken,d);
     }else{
       const r=await api('submitEntry',payload);
       store('pa2570_token',r.token); store('pa2570_name',fullName(d));
       S.editToken=r.token; S.tokenOk=true; S.savedName=fullName(d); if(r.count) S.count=r.count; renderMeta();
-      S.editRec=d; beep(); confetti(); successModal('ส่งข้อมูลเรียบร้อยแล้ว',r.editUrl,d); renderFormBanner(); loadEv();
+      S.editRec=Object.assign({id:r.id,created:nowLocal(),updated:nowLocal()},d); store('pa2570_draft',null); S.ev=null; S.evSrv=null; S.pathAt=null; S.lastN=null; S.pathEdit=false; beep(); confetti(); successModal('ส่งข้อมูลเรียบร้อยแล้ว',r.editUrl,d); renderFormBanner(); syncUi(); loadEv();
     }
     refreshData(false);
   }catch(e){ b.disabled=false; b.innerHTML='ลองส่งอีกครั้ง'; toast(e.message,true); }
@@ -1201,7 +1356,7 @@ async function makeReceipt(){
 }
 
 async function loadEdit(token){
-  try{const d=await api('getByToken',token); S.editToken=token; S.editRec=d.record; fillForm(d.record); renderFormBanner(d.record); showView('form'); toast('เปิดข้อมูลสำหรับแก้ไขแล้ว'); S.ev=null; renderEv(); loadEv();}
+  try{const d=await api('getByToken',token); S.editToken=token; S.editRec=d.record; S.ev=null; S.evSrv=null; S.pathAt=null; S.pathEdit=false; S.lastN=null; fillForm(d.record); renderFormBanner(d.record); showView('form'); toast(uiPath()?'เปิดข้อมูลของคุณครู'+d.record.name+'แล้ว':'เปิดข้อมูลสำหรับแก้ไขแล้ว'); renderEv(); loadEv();}
   catch(e){toast(e.message,true); renderFormBanner();}
 }
 function renderFormBanner(rec){
@@ -1212,6 +1367,9 @@ function renderFormBanner(rec){
   }else if(S.editToken){
     h='<div class="banner bgL"><span class="bi">✏️</span><div><b>โหมดแก้ไขข้อมูล</b>'+(rec?' ของ '+esc(fullName(rec)):'')+(S.closedMsg?' — ประเด็นท้าทายปิดแก้ไขแล้ว เพิ่มหลักฐานได้ที่ส่วนที่ 4 ด้านล่าง':' — แก้ไขแล้วกด “ตรวจสอบและส่งข้อมูล”')+'</div></div>';
   }else{
+    if(uiPath()){ const dr=!S.draftSeen&&getDraft();
+      if(dr) h+='<div class="banner bgA"><span class="bi">📝</span><div>มีข้อมูลที่กรอกค้างไว้ในเครื่องนี้'+(dr.d.name?' ของ <b>'+esc(fullName(dr.d))+'</b>':'')+'</div><span class="sp"></span><button class="btn btn-sec btn-sm" onclick="useDraft()">กรอกต่อ</button><button class="btn btn-sec btn-sm" onclick="dropDraft()">ลบร่าง</button></div>';
+      h+='<div class="banner bgL"><span class="bi">🔗</span><div><b>เคยส่งข้อมูลแล้ว?</b> <span class="nw">เปิดดูการ์ดและเพิ่มหลักฐาน</span><span class="nw">ด้วยลิงก์แก้ไขของตนเอง</span></div><span class="sp"></span><button class="btn btn-sec btn-sm" onclick="askLink()">เปิดข้อมูลของฉัน</button></div>'; }
     if(lateOpen()) h+='<div class="banner bgLate"><span class="bi">⏰</span><div><b class="nw">เลยกำหนดส่งแล้ว</b> <b class="nw">('+thDateLong(S.settings.deadline)+')</b> — <span class="nw">ระบบยังเปิดรับข้อมูล</span> <span class="nw">แต่ข้อมูลที่ส่งตอนนี้</span><span class="nw">จะมีสถานะ</span> <b class="nw">“ส่งเลยกำหนด”</b></div></div>';
     const tk=store('pa2570_token'), nm=S.savedName||'';
     /* แสดงเฉพาะเมื่อตรวจกับชีตแล้วว่าข้อมูลยังอยู่จริง (ถ้าถูกลบไปแล้ว ระบบล้างความจำในเครื่องให้เอง) */
@@ -1226,7 +1384,7 @@ function renderFormBanner(rec){
 async function verifySaved(){
   const tk=store('pa2570_token'); S.tokenOk=false;
   if(!tk){ renderFormBanner(); return; }
-  try{ const d=await api('getByToken',tk); S.tokenOk=true; S.savedName=fullName(d.record); store('pa2570_name',S.savedName); }
+  try{ const d=await api('getByToken',tk); S.tokenOk=true; S.savedName=fullName(d.record); store('pa2570_name',S.savedName); if(uiPath()&&!S.editToken&&!S.adminEditId&&S.view==='form'){ await loadEdit(tk); return; } }
   catch(e){ if(/ไม่พบข้อมูล/.test(e.message)){ store('pa2570_token',null); store('pa2570_name',null); } }
   renderFormBanner();
 }
@@ -1235,6 +1393,7 @@ function forgetDevice(){
   renderFormBanner(); toast('ล้างข้อมูลที่จำไว้ในเครื่องนี้แล้ว');
 }
 function cancelEdit(){
+  if(pathOn()&&S.pathEdit){ S.pathEdit=false; fillForm(S.editRec); renderFormBanner(S.editRec); syncUi(); scrollTo({top:$('tabsWrap').offsetTop}); return; }
   const wasAdmin=!!S.adminEditId;
   S.editToken=''; S.adminEditId=''; S.ev=null; S.editRec=null; resetForm(false); renderFormBanner(); renderShell(); renderEv();
   if(wasAdmin) openAdmin();
@@ -1256,8 +1415,10 @@ function fSize(b){ return b?(b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,M
 
 async function loadEv(){
   if(!S.editToken){ S.ev=null; renderEv(); return; }
-  try{ S.ev=await api('getEvidence',S.editToken); }catch(e){ S.ev={state:{open:false,msg:e.message},ev:null}; }
-  renderEv();
+  const tk=S.editToken; let R_; try{ R_=await api('getEvidence',tk); }catch(e){ R_={state:{open:false,msg:e.message},ev:null}; }
+  if(tk!==S.editToken) return;
+  S.ev=R_; S.evSrv=S.ev.ev?JSON.parse(JSON.stringify(S.ev.ev)):null; const dr=applyDraftEv();
+  renderEv(); syncUi(); if(dr&&$('evSaved')) $('evSaved').textContent='มีข้อความร่างที่ยังไม่ได้บันทึก กด “บันทึกส่วนที่ 4” เพื่อส่งเข้าระบบ';
 }
 function renderEv(){
   const w=$('evWrap'); if(!w) return;
@@ -1279,7 +1440,7 @@ function renderEv(){
   let h='<div class="sec ev-card"><div class="sec-h"><div class="sec-no">4</div><div><h3>ผลการดำเนินงานและหลักฐาน</h3><p>เพิ่มได้หลังดำเนินการตามประเด็นท้าทาย'+dl+' · <span class="nw">ส่งเป็นภาพรวม</span><span class="nw">ไฟล์เดียวหรือลิงก์โฟลเดอร์เดียวต่อหัวข้อก็ได้</span></p></div></div>';
   EV_DEF.forEach(d=>{
     const x=e[d.k]||{files:[]};
-    h+='<div class="ev-blk"><h4>'+d.ic+' '+d.t+'</h4><p class="hint">'+d.h+'</p>';
+    h+='<div class="ev-blk" data-ev="'+d.k+'"><h4>'+d.ic+' '+d.t+'</h4><p class="hint">'+d.h+'</p>';
     if(d.k==='result'){
       if(rec.quant||rec.qual) h+='<div class="ev-ref"><b>ผลลัพธ์ที่คาดหวังไว้</b>\n'+(rec.quant?'เชิงปริมาณ: '+esc(rec.quant)+'\n':'')+(rec.qual?'เชิงคุณภาพ: '+esc(rec.qual):'')+'</div>';
       h+='<label class="lb">ผลที่เกิดขึ้นจริง เชิงปริมาณ</label><textarea class="ctl ev-t" data-k="result.quant" rows="3" placeholder="เช่น นักเรียนร้อยละ 85 มีคะแนนหลังเรียนสูงกว่าก่อนเรียน">'+esc(x.quant||'')+'</textarea>'+
@@ -1301,7 +1462,7 @@ function evCollect(){
 }
 async function evSave(silent){
   const b=$('evSaveBtn'); if(b){b.disabled=true;b.innerHTML='<span class="spin-i"></span> กำลังบันทึก';}
-  try{ const r=await api('saveEvidence',S.editToken,JSON.stringify(evCollect())); S.ev.ev=r.ev; renderEv(); if(!silent){ beep(); toast('บันทึกส่วนที่ 4 เรียบร้อยแล้ว'); } else toast('บันทึกแล้ว'); }
+  try{ const r=await api('saveEvidence',S.editToken,JSON.stringify(evCollect())); S.ev.ev=r.ev; S.evSrv=JSON.parse(JSON.stringify(r.ev)); if(uiPath()) store(evKey(),null); renderEv(); syncUi(); if(!silent){ beep(); toast('บันทึกส่วนที่ 4 เรียบร้อยแล้ว'); } else toast('บันทึกแล้ว'); }
   catch(e){ toast(e.message,true); if(b){b.disabled=false;b.innerHTML='💾 บันทึกส่วนที่ 4';} }
 }
 function evLinkRow(k){
@@ -1328,12 +1489,13 @@ async function evUpload(k,inp){
     try{
       const b64=await new Promise((res,rej)=>{const r=new FileReader(); r.onload=()=>res(String(r.result).split(',')[1]); r.onerror=rej; r.readAsDataURL(f);});
       const r=await api('uploadEvidence',S.editToken,k,f.name,f.type||'',b64);
+      S.evSrv=JSON.parse(JSON.stringify(r.ev));
       // คงข้อความที่พิมพ์ค้างไว้ แล้วรับรายการไฟล์ล่าสุดจากระบบ
       EV_DEF.forEach(d=>{ r.ev[d.k].text!==undefined&&(r.ev[d.k].text=keep[d.k].text); if(d.k==='result'){r.ev.result.quant=keep.result.quant;r.ev.result.qual=keep.result.qual;} });
       S.ev.ev=r.ev;
     }catch(e){ toast(e.message,true); }
   }
-  renderEv(); toast('อัปโหลดเรียบร้อย — ไฟล์ถูกบันทึกแล้ว');
+  renderEv(); if(uiPath()){ keepDraftEv(); syncUi(); } toast('อัปโหลดเรียบร้อย — ไฟล์ถูกบันทึกแล้ว');
 }
 /* ผอ./ผู้ดูแล: ดูหลักฐานของครูแต่ละคน */
 function evTag(r){
@@ -1360,7 +1522,7 @@ function renderRepState(){
   $('repBody').classList.toggle('hidden',!S.repKey);
   $('repTabIc').textContent=S.repKey?'📊':'🔒';
   if(S.repKey){ $('roleTag').textContent=S.role==='admin'?'ผู้ดูแลระบบ':'ผู้อำนวยการ'; renderReport(); }
-  else setTimeout(()=>{ if(S.view==='report') $('repPw').focus(); },80);
+  else{ syncUi(); setTimeout(()=>{ if(S.view==='report') $('repPw').focus(); },80); }
 }
 async function repLogin(){
   const pw=$('repPw').value; if(!pw){$('repMsg').textContent='กรุณาใส่รหัสผ่าน';return;}
@@ -1369,7 +1531,7 @@ async function repLogin(){
   try{
     const d=await api('reportLogin',pw);
     S.kpiPrev=null; S.animList=true;
-    S.repKey=d.key; S.role=d.role; S.records=d.records; S.evidence=d.evidence||{}; S.count=d.records.length; S.lastFetch=d.now;
+    S.repKey=d.key; S.role=d.role; S.records=d.records; S.evidence=d.evidence||{}; S.roster=d.roster||''; S.count=d.records.length; S.lastFetch=d.now;
     if(d.role==='admin') S.adminKey=d.key;
     $('repPw').value=''; renderMeta(); renderRepState(); toast('เข้าสู่หน้ารายงานแล้ว');
   }catch(e){ $('repMsg').textContent=e.message; $('repPw').select(); }
@@ -1393,7 +1555,7 @@ function filtered(){
   return sortedRecords(S.records.filter(r=>(!fg||r.group===fg)&&(!fs||(fs==='__ev1'?evHas((S.evidence||{})[r.id]):fs==='__ev0'?!evHas((S.evidence||{})[r.id]):fs==='__late'?isLate(r):fs==='__assist'?isAssistRec(r):(r.standing===fs&&!isAssistRec(r))))&&(!fl||r.level===fl)&&
     (!q||(fullName(r)+' '+r.title+' '+r.group+' '+(r.subgroup||'')).toLowerCase().indexOf(q)>=0)));
 }
-function renderReport(){ if(!S.repKey) return; renderKpis(); renderCharts(); renderList(); }
+function renderReport(){ if(!S.repKey) return; if(uiPath()) syncUi(); renderKpis(); renderCharts(); renderList(); }
 function renderKpis(){
   const R=S.records,T=S.T,tot=+S.settings.totalTeachers||0;
   const groups=new Set(R.map(r=>r.group)).size;
@@ -1460,7 +1622,7 @@ function renderList(){
         '<div class="pc-row">'+tag(lc,(LEVEL_INFO[r.level]||{}).ic+' ระดับ: '+esc(r.level))+'</div>'+
         '<div class="pc-title">🎯 '+esc(r.title)+'</div>'+
         outBlock(r)+
-        '<div class="pc-foot">ส่งเมื่อ '+thDate(r.created)+(r.updated&&r.updated!==r.created?' · แก้ไข '+thDate(r.updated):'')+'</div></article>';
+        '<div class="pc-foot">ส่งเมื่อ '+thDate(r.created)+(r.updated&&r.updated!==r.created?' · แก้ไข '+thDate(r.updated):'')+'</div>'+(uiPath()?'<button type="button" class="btn btn-sec btn-sm" style="margin-top:10px;justify-content:center" onclick="personView(\''+esc(r.id)+'\')">ดูผลงานรายบุคคล</button>':'')+'</article>';
     };
     /* แบ่งเป็นช่วง: แถบกลุ่มสาระ → แถบกลุ่มย่อย (ถ้ามี) → การ์ด */
     let h='',buf='',cur=null,curS=null;
@@ -1541,7 +1703,7 @@ async function admLogin(){
   catch(e){b.disabled=false;b.textContent='เข้าสู่ระบบ';toast(e.message,true);}
 }
 function setAdmin(d){
-  S.adminKey=d.key; S.admin=d; S.repKey=d.key; S.role='admin';
+  S.adminKey=d.key; S.admin=d; S.repKey=d.key; S.role='admin'; S.evidence=d.evidence||{}; S.roster=(d.settings||{}).roster||'';
   S.records=d.records.map(r=>{const o=Object.assign({},r);delete o.editUrl;return o;}); S.count=S.records.length; if(d.now) S.lastFetch=d.now;
   renderMeta(); if(S.view==='report') renderRepState(); else $('repTabIc').textContent='📊';
 }
@@ -1563,6 +1725,8 @@ function renderAdmin(tab){
   }else{
     const st=A.settings, fld=(k,l,type,full)=>'<div class="f '+(full?'c12':'c6')+'" style="grid-column:span '+(full?12:6)+'"><label class="lb">'+l+'</label><input class="ctl" id="s_'+k+'" type="'+(type||'text')+'" value="'+esc(st[k]||'')+'"></div>';
     body='<div class="tip" style="margin-bottom:14px">🎨 การเปลี่ยน<b>โทนสีของระบบ</b> ย้ายไปอยู่ที่ <b>หน้ารายงานผู้อำนวยการ</b> → ปุ่ม “🎨 ธีมสี”</div>'+
+      '<div class="adm-sec"><h4>🧭 แบบหน้าตาของระบบ</h4><div class="uisw"><label><input type="radio" name="uiMode" value="classic" '+(st.uiMode==='path'?'':'checked')+'><b>แบบเดิม</b>แบบฟอร์มกรอกประเด็นท้าทาย</label><label><input type="radio" name="uiMode" value="path" '+(st.uiMode==='path'?'checked':'')+'><b>เส้นทาง PA</b>ครูเห็นการ์ดของตนเอง ความคืบหน้า และการ์ดความสำเร็จ</label></div><p style="margin:10px 0 0;color:var(--ink-2);font-size:14px">สลับได้ตลอด ข้อมูลและหลักฐานที่ส่งแล้วไม่เปลี่ยน หากต้องการรับเฉพาะประเด็นท้าทาย ให้เลือก “แบบเดิม” และปิด “เปิดให้ครูเพิ่มหลักฐาน” ด้านล่าง</p></div>'+
+      '<div class="adm-sec"><h4>👥 รายชื่อครูทั้งหมด (ใช้ดูว่าใครยังไม่ส่ง ในแบบเส้นทาง PA)</h4><textarea class="ctl" id="s_roster" rows="7" oninput="rosterNote()" placeholder="คัดลอกจาก Excel มาวางได้เลย บรรทัดละ 1 คน เช่น&#10;นางสาวตัวอย่าง ใจดี | ภาษาไทย&#10;นายสมมติ ตั้งใจ | คณิตศาสตร์">'+esc(st.roster||'')+'</textarea><div id="rosterInfo" style="margin-top:6px;font-size:14px"></div><p style="margin:4px 0 0;color:var(--ink-2);font-size:14px">เห็นเฉพาะผู้ดูแลและผู้อำนวยการ ครูไม่เห็นรายชื่อนี้</p></div>'+
       '<div class="adm-sec"><h4>📝 ข้อความส่วนหัว</h4><div class="grid">'+fld('header1','บรรทัดที่ 1 (ระบบต่อท้ายด้วย “ปีงบประมาณ …” ให้อัตโนมัติ)','text',1)+fld('header2','บรรทัดที่ 2','text',1)+
         fld('fiscalYear','ปีงบประมาณ')+fld('schoolName','ชื่อโรงเรียน (ป้ายสีขาว)')+fld('affiliation','สังกัด (ใช้ในหน้าพิมพ์)','text',1)+
         fld('logoUrl','🖼️ ลิงก์โลโก้ (เว้นว่าง = ใช้ตราโรงเรียนในระบบ)','text',1)+'</div></div>'+
@@ -1588,6 +1752,7 @@ function renderAdmin(tab){
       '<div class="mact"><button class="btn btn-pri" id="btnSaveSet" onclick="saveSettings()">💾 บันทึกการตั้งค่า</button></div>';
   }
   openModal('<h3>🛡️ หน้าผู้ดูแลระบบ</h3><div class="atabs"><button class="'+(tab==='data'?'on':'')+'" onclick="renderAdmin(\'data\')">🗂️ จัดการข้อมูลครู</button><button class="'+(tab==='set'?'on':'')+'" onclick="renderAdmin(\'set\')">⚙️ ตั้งค่าระบบ</button><span style="flex:1"></span><button onclick="admLogout()">ออกจากระบบผู้ดูแล</button></div>'+body,true);
+  if(tab!=='data') rosterNote();
 }
 /* ===== ธีมสี (หน้ารายงานผู้อำนวยการ) ===== */
 function openTheme(){
@@ -1607,24 +1772,300 @@ async function saveTheme(){
 }
 async function saveSettings(){
   const keys=['header1','header2','fiscalYear','schoolName','affiliation','logoUrl','deadline','evDeadline','totalTeachers','autoRefresh','prefixes','groups','subgroups','footerText','sign1Name','sign1Pos','sign2Name','sign2Pos','sign3Name','sign3Pos','newPassword','newReportPassword'];
-  const d={}; keys.forEach(k=>d[k]=$('s_'+k).value.trim()); d.formOpen=$('s_formOpen').checked?'TRUE':'FALSE'; d.lateAccept=$('s_lateAccept').checked?'TRUE':'FALSE'; d.evOpen=$('s_evOpen').checked?'TRUE':'FALSE';
+  const d={}; keys.forEach(k=>d[k]=$('s_'+k).value.trim()); d.roster=$('s_roster').value.trim(); d.uiMode=(document.querySelector('input[name=uiMode]:checked')||{}).value||'classic'; d.formOpen=$('s_formOpen').checked?'TRUE':'FALSE'; d.lateAccept=$('s_lateAccept').checked?'TRUE':'FALSE'; d.evOpen=$('s_evOpen').checked?'TRUE':'FALSE';
   const b=$('btnSaveSet'); b.disabled=true; b.innerHTML='<span class="spin-i"></span> กำลังบันทึก';
   try{
     const r=await api('adminSaveSettings',S.adminKey,JSON.stringify(d));
-    S.admin.settings=r.settings; const keep=Object.assign({},S.sel);
-    absorb({settings:r.settings,options:r.options,closedMsg:r.closedMsg}); buildFormOptions(); S.sel=keep; syncChips(); renderLevels();
+    S.admin.settings=r.settings; S.roster=r.settings.roster||''; const pfx=$('prefix').value, keep=Object.assign({},S.sel);
+    absorb({settings:r.settings,options:r.options,closedMsg:r.closedMsg}); buildFormOptions(); S.sel=keep; $('prefix').value=pfx; syncChips(); renderLevels(); renderFormBanner(S.editRec); if(S.view==='report') renderRepState();
     toast('บันทึกการตั้งค่าเรียบร้อยแล้ว'); renderAdmin('set');
   }catch(e){ b.disabled=false; b.textContent='💾 บันทึกการตั้งค่า'; admFail(e); }
 }
 function admEdit(id){
   const r=S.admin.records.find(x=>x.id===id); if(!r) return;
-  S.adminEditId=id; S.editToken=''; closeModal(); showView('form'); fillForm(r); renderFormBanner(); renderShell();
+  S.adminEditId=id; S.editToken=''; S.pathEdit=false; closeModal(); showView('form'); fillForm(r); renderFormBanner(); renderShell();
 }
 function admDel(id){
   const r=S.admin.records.find(x=>x.id===id); if(!r) return;
   confirmBox('ลบข้อมูลของ '+fullName(r)+' ?','เมื่อลบแล้วจะไม่สามารถกู้คืนได้ (แถวข้อมูลใน Google Sheet จะถูกลบ)','🗑️ ลบข้อมูล',async()=>{
     try{await api('adminDelete',S.adminKey,id);toast('ลบข้อมูลแล้ว');await admReload();}catch(e){admFail(e);}
   },true);
+}
+
+/* ================= แบบหน้าตา "เส้นทาง PA" =================
+   เปิด-ปิดที่ ผู้ดูแล → ตั้งค่าระบบ (settings.uiMode = path / classic) ใช้ข้อมูลชุดเดียวกันทั้งสองแบบ */
+const PIC={
+  pen:'M4 20 5 15.5 16 4.5 19.5 8 8.5 19zM14 7l3.5 3.5', up:'M12 16V5M7.5 9.5 12 5l4.5 4.5M4 16v4h16v-4',
+  star:'m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.8l-5.3 2.9 1.1-5.9L3.5 9.7l5.9-.8z',
+  method:'M7 3.5h7l4 4v13H7zM10 11h5M10 15h5', tool:'M9 17h6M10 20.5h4M12 3.5a6 6 0 0 0-3.5 10.8V17h7v-2.7A6 6 0 0 0 12 3.5z',
+  result:'M5 20h14M7.5 20v-7M12 20V8M16.5 20V4.5', photo:'M4 6h16v13H4zM4 16l5-4.5 4 3.5 3-2.5 4 3.5'
+};
+const EV_SHORT={method:'วิธีดำเนินการ',tool:'เครื่องมือ / นวัตกรรม',result:'ผลลัพธ์ผู้เรียน',photo:'ภาพกิจกรรม'};
+function pic(k){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+PIC[k]+'"/></svg>';}
+function uiPath(){return S.settings.uiMode==='path';}
+function pathOn(){return uiPath()&&!!S.editToken&&!!S.editRec&&!S.adminEditId;}
+function evDone(e,k){const x=(e||{})[k]||{};return !!((x.files||[]).length||(k!=='photo'&&(x.text||x.quant||x.qual)));}
+function evDoneN(e){return e?EV_DEF.filter(d=>evDone(e,d.k)).length:0;}
+function evInUse(){return evOpenSet()||Object.keys(S.evidence||{}).some(k=>evHas(S.evidence[k]));}
+
+function syncUi(){
+  const B=document.body.classList, p=pathOn(), main=p&&!S.pathEdit, rep=uiPath()&&S.view==='report'&&!!S.repKey;
+  B.toggle('ui-path',uiPath()); B.toggle('on-path',main); B.toggle('path-edit',p&&!!S.pathEdit);
+  B.toggle('hd-path',main&&S.view==='form'); B.toggle('hd-rep',rep);
+  const t=document.querySelector('.tab[data-v=form]'); if(t) t.textContent=p?'🚩 เส้นทาง PA ของฉัน':'✍️ ครูกรอกประเด็นท้าทาย';
+  const ev=$('evWrap'), home=main?$('evSlot'):$('view-form'); if(ev&&ev.parentNode!==home) home.appendChild(ev);
+  if(main) renderPath();
+  if(rep) renderDots();
+}
+/* ---------- หน้าของครู ---------- */
+function pathInfo(){
+  const ev=S.evSrv||null, n=evDoneN(ev), st=(S.ev&&S.ev.state)||{};
+  return {ev,n,open:!!st.open,msg:st.msg||'',loaded:!!S.ev,passed:n===4?3:1,cur:n===4?2:1};
+}
+function renderPath(){
+  const r=S.editRec, I=pathInfo(), at=S.pathAt!=null?S.pathAt:(I.n===4?2:I.n>0?1:0);
+  const names=['ส่งประเด็น','เพิ่มหลักฐาน','สำเร็จ'], ics=['pen','up','star'], X=[13,50,87], Y=[226,150,76];
+  const next=I.n===4?'ครบทุกช่วงแล้ว':I.open||!I.loaded?'เพิ่มหลักฐาน':(I.msg==='ยังไม่เปิดให้เพิ่มข้อมูลส่วนนี้'?'รอเปิดรับหลักฐาน':'ปิดรับหลักฐานแล้ว');
+  const full='M154 226C330 226 400 150 592 150S880 76 1030 76', half='M154 226C330 226 400 150 592 150';
+  $('pathHero').innerHTML='<svg class="hill" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V60c160-34 260 34 420 0s240 20 400-20 260 20 380-30v110z" fill="var(--shade)" opacity=".55"/></svg>'+
+    '<div class="wrap"><div class="ph-in"><div class="ph-top"><div><p class="ph-hi">สวัสดีค่ะ คุณครู'+esc(r.name)+'</p><h1>เส้นทาง PA ของฉัน</h1></div>'+
+    '<div class="ph-next"><b class="n">'+I.passed+'/3</b><span>ช่วงที่ผ่านแล้ว<br><b>'+(I.n===4?'':'ถัดไป: ')+next+'</b></span></div></div>'+
+    '<div class="road"><svg class="rd" viewBox="0 0 1184 330" preserveAspectRatio="none" aria-hidden="true"><path d="'+full+'" stroke="var(--shade)" stroke-width="13"/><path d="'+(I.n===4?full:half)+'" stroke="var(--a)" stroke-width="13"/><path class="flow" d="'+(I.n===4?full:half)+'" stroke="#fff" stroke-width="3" stroke-dasharray="14 14"/></svg>'+
+    names.map((t,i)=>'<button type="button" class="stn'+(i<I.passed?' done':i===I.cur?' now':'')+(i===at?' sel':'')+'" aria-pressed="'+(i===at)+'" style="left:'+X[i]+'%;top:'+(Y[i]/3.3).toFixed(1)+'%" onclick="goStation('+i+')"><span class="bx">'+pic(ics[i])+'</span><span>'+t+'</span></button>').join('')+
+    (I.n===4?'':'<svg class="pin" style="left:'+X[I.cur]+'%;top:'+(Y[I.cur]/3.3).toFixed(1)+'%" viewBox="0 0 44 52" aria-hidden="true"><path d="M22 50S40 32 40 19A18 18 0 1 0 4 19C4 32 22 50 22 50z" style="fill:var(--l);stroke:none"/><circle cx="22" cy="19" r="8" fill="var(--b)"/></svg>')+
+    '<svg class="flag" style="left:'+X[2]+'%;top:'+(Y[2]/3.3).toFixed(1)+'%" viewBox="0 0 60 64" aria-hidden="true"><path d="M8 62V4" stroke="var(--l)" stroke-width="4"/><path class="wv" d="M10 6h42L42 19l10 13H10z" style="fill:var(--a);stroke:none"/></svg>'+
+    '</div></div></div>';
+  /* เนื้อหาตามช่วงที่เลือก */
+  const c=$('pathCard'); $('evSlot').style.display=at===1?'':'none'; c.style.display=at===1?'none':'';
+  if(at===0) c.innerHTML=myCard(r); else if(at===2) c.innerHTML=achBlock(r,I); else c.innerHTML='';
+  const dl=S.settings.evDeadline, checks='<div>'+EV_DEF.map(d=>{const on=evDone(I.ev,d.k),x=((I.ev||{})[d.k]||{}).files||[];return '<button type="button" class="ck'+(on?' on':'')+'" onclick="goEv(\''+d.k+'\')"><i>'+CHECK+'</i>'+EV_SHORT[d.k]+'<small>'+(x.length?x.length+' ไฟล์/ลิงก์':on?'เพิ่มแล้ว':'')+'</small></button>';}).join('')+'</div>';
+  let s='<section class="pbox l">'+(I.n===4?'<h3>หลักฐานครบ 4 หัวข้อแล้ว</h3><p>รับการ์ดความสำเร็จได้เลย</p>':
+      '<h3>'+(at===1?'ความคืบหน้า '+I.n+' จาก 4 หัวข้อ':'ขั้นต่อไป เพิ่มหลักฐาน')+'</h3><p>'+(!I.loaded?'กำลังโหลด…':I.open?(I.n?'':'ยังไม่ได้เพิ่ม · ')+'ทยอยเพิ่มได้ ไม่ต้องครบในครั้งเดียว':I.msg==='ยังไม่เปิดให้เพิ่มข้อมูลส่วนนี้'?'ยังไม่ต้องทำตอนนี้ <span class="nw">ระบบจะเปิดให้เพิ่มภายหลัง</span>':esc(I.msg))+'</p>')+checks+
+      (I.n===4&&at!==2?'<button type="button" class="pbtn" onclick="goStation(2)">รับการ์ดความสำเร็จ</button>':I.open&&at!==1?'<button type="button" class="pbtn" onclick="goStation(1)">'+(I.n===4?'แก้ไขหรือเพิ่มหลักฐาน':I.n?'เพิ่มหลักฐานต่อ':'เริ่มเพิ่มหลักฐาน')+'</button>':'')+'</section>';
+  if(dl&&I.n<4) s+='<section class="pbox"><h3>กำหนดส่งหลักฐาน</h3><div class="big">'+thDateLong(dl)+'</div></section>';
+  if(at!==0) s+='<section class="pbox"><h3>ประเด็นท้าทายของฉัน</h3><p>'+esc(r.title)+'</p><button type="button" class="btn btn-sec btn-sm" onclick="goStation(0)">ดูการ์ดข้อมูลเต็ม</button></section>';
+  s+='<div style="text-align:center"><button type="button" class="lk" onclick="pathLeave()">ไม่ใช่ข้อมูลของฉัน / กรอกของครูท่านอื่น</button></div>';
+  $('pathSide').innerHTML=s;
+  if(I.loaded){ if(S.lastN!=null&&S.lastN<4&&I.n===4){ beep(); confetti(); toast('หลักฐานครบ 4 หัวข้อแล้ว รับการ์ดความสำเร็จได้เลย'); } S.lastN=I.n; }
+}
+function goStation(i){ S.pathAt=i; if(i!==1) keepDraftEv(); renderPath(); const t=$('tabsWrap').offsetTop; if(scrollY>t||innerWidth<=1000) scrollTo({top:t,behavior:'smooth'}); }
+function goEv(k){ goStation(1); setTimeout(()=>{const b=document.querySelector('#evWrap [data-ev="'+k+'"]'); if(b) scrollTo({top:b.getBoundingClientRect().top+scrollY-$('tabsWrap').offsetHeight-14,behavior:'smooth'});},60); }
+function myCard(r){
+  const c=gColor(r.group), o=(l,t)=>t?'<div class="o full"><b>'+l+'</b><div>'+esc(t)+'</div></div>':'';
+  return '<article class="pcard mine" style="--c:'+c+'"><div class="pc-top"><div class="pc-av" style="color:'+inkOn(c)+'">'+gIcon(r.group)+'</div><div><div class="pc-name">'+esc(fullName(r))+lateTag(r)+'</div>'+
+    '<div class="pc-sub">'+tag(S.T.header,esc(rankLabel(r)))+(isAssistRec(r)?'':tag(S.T.l,(STANDING_ICON[r.standing]||'')+' '+esc(r.standing)))+'</div></div></div>'+
+    '<div class="pc-row">'+tag(lvColor(r.level),((LEVEL_INFO[r.level]||{}).ic||'')+' ระดับ: '+esc(r.level))+tag(c,esc(grpLabel(r)))+'</div>'+
+    '<div class="pc-title">🎯 '+esc(r.title)+'</div><div class="pc-out">'+o('📊 ผลลัพธ์เชิงปริมาณ',r.quant)+o('🌟 ผลลัพธ์เชิงคุณภาพ',r.qual)+'</div>'+
+    (r.created?'<div class="pc-foot">ส่งเมื่อ '+thDate(r.created)+(r.updated&&r.updated!==r.created?' · แก้ไข '+thDate(r.updated):'')+'</div>':'')+
+    '<div class="pact">'+(S.closedMsg?'<span class="hint" style="align-self:center">🔒 '+esc(S.closedMsg)+' จึงแก้ไขประเด็นไม่ได้</span>':'<button type="button" class="btn btn-pri" onclick="pathEditOn()">✏️ แก้ไขข้อมูล</button>')+
+    '<button type="button" class="btn btn-sec" onclick="mineCard()">🖼️ บันทึกการ์ด</button><button type="button" class="btn btn-sec" onclick="printMine()">🖨️ พิมพ์ A4</button></div></article>';
+}
+function pathEditOn(){ S.pathEdit=true; fillForm(S.editRec); renderFormBanner(S.editRec); syncUi(); scrollTo({top:$('tabsWrap').offsetTop}); setTimeout(()=>{placeStepper();updStepper();},50); }
+function pathLeave(){
+  confirmBox('ออกจากข้อมูลนี้?','ข้อมูลที่ส่งแล้วยังอยู่ในระบบ เปิดดูได้อีกจากลิงก์แก้ไขส่วนตัว','ออก',()=>{
+    if(store('pa2570_token')===S.editToken) forgetDevice();
+    S.pathEdit=false; S.pathAt=null; S.evSrv=null; S.lastN=null; cancelEdit(); syncUi(); });
+}
+function mineCard(){
+  const r=S.editRec, t=String(r.updated||r.created||'').replace(' ','T'), d=new Date(t);
+  S.rc={title:'ส่งข้อมูลเรียบร้อยแล้ว',d:r,at:isNaN(d)?new Date():d};
+  openModal('<h3>การ์ดยืนยันการส่ง</h3><div id="rcBox"><p class="sub">กำลังสร้างรูป…</p></div><div class="mact"><button class="btn btn-pri" onclick="closeModal()">ปิด</button></div>'); makeReceipt();
+}
+/* วางลิงก์แก้ไข (ใช้ได้ทั้งลิงก์สั้นและลิงก์ยาวเดิม) */
+function askLink(){
+  openModal('<h3>เปิดข้อมูลที่เคยส่ง</h3><p class="sub">วางลิงก์แก้ไขส่วนตัวที่ได้รับตอนส่งข้อมูล <span class="nw">หากไม่มีลิงก์</span> <span class="nw">ขอได้ที่งานประเมินวิทยฐานะฯ</span></p><input class="ctl" id="pLink" placeholder="วางลิงก์ที่มีคำว่า ?edit=" onkeydown="if(event.key===\'Enter\')openLink()"><div class="mact"><button class="btn btn-sec" onclick="closeModal()">ยกเลิก</button><button class="btn btn-pri" onclick="openLink()">เปิดข้อมูล</button></div>');
+  setTimeout(()=>$('pLink')&&$('pLink').focus(),80);
+}
+async function openLink(){
+  const v=$('pLink').value.trim(), m=v.match(/[?&]edit=([\w-]+)/)||v.match(/^([\w-]{20,})$/);
+  if(!m){ toast('ไม่พบรหัสในลิงก์นี้ กรุณาวางลิงก์แก้ไขทั้งเส้น',true); return; }
+  closeModal(); await loadEdit(m[1]);
+}
+/* ---------- บันทึกร่างไว้ในเครื่อง ---------- */
+const DR='pa2570_draft';
+function saveDraft(){
+  if(!uiPath()||S.editToken||S.adminEditId) return; const d=readForm();
+  if(d.name||d.title||d.quant||d.qual) store(DR,JSON.stringify({t:Date.now(),d:d})); else store(DR,null);
+}
+function getDraft(){ try{const x=JSON.parse(store(DR)||'null'); if(x&&Date.now()-x.t<7*864e5) return x; if(x) store(DR,null);}catch(e){} return null; }
+function useDraft(){ const x=getDraft(); if(x) fillForm(x.d); S.draftSeen=true; renderFormBanner(); toast('นำข้อมูลที่กรอกค้างไว้กลับมาแล้ว'); }
+function dropDraft(){ store(DR,null); S.draftSeen=true; renderFormBanner(); }
+function evKey(){return 'pa2570_ev_'+((S.editRec||{}).id||'');}
+function evTexts(e){const o={};EV_DEF.forEach(d=>{const x=(e||{})[d.k]||{};if(d.k==='result'){o['result.quant']=x.quant||'';o['result.qual']=x.qual||'';}else o[d.k+'.text']=x.text||'';});return o;}
+function keepDraftEv(){
+  if(!uiPath()||!S.editToken||!S.ev||!S.ev.ev||!document.querySelector('#evWrap .ev-t')) return;
+  const e=evCollect(), v=evTexts(e); S.ev.ev=e;
+  if(JSON.stringify(v)===JSON.stringify(evTexts(S.evSrv))) store(evKey(),null);
+  else{ store(evKey(),JSON.stringify({base:(S.evSrv||{}).updated||'',v:v})); const l=$('evSaved'); if(l) l.textContent='เก็บร่างไว้ในเครื่องนี้แล้ว กด “บันทึกส่วนที่ 4” เพื่อส่งเข้าระบบ'; }
+}
+function applyDraftEv(){
+  if(!uiPath()||!S.ev||!S.ev.ev||!(S.ev.state||{}).open) return false;
+  try{ const x=JSON.parse(store(evKey())||'null'); if(!x) return false;
+    if(x.base!==(S.ev.ev.updated||'')){ store(evKey(),null); return false; }
+    Object.keys(x.v).forEach(k=>{const [a,b]=k.split('.'); S.ev.ev[a][b]=x.v[k];}); return true; }catch(e){ return false; }
+}
+/* ---------- การ์ดความสำเร็จ ---------- */
+const CONF=Array.from({length:34},(_,i)=>{const q=n=>{const v=Math.sin((i+1)*n)*1e4;return v-Math.floor(v);};return {x:i%5===0?20+q(3)*60:(i%2?q(7)*17:83+q(7)*16),y:q(11)*56,r:q(5)*180,c:i%4,w:q(2)>.5?1:.55,d:3.6+q(13)*3,o:q(17)*6};});
+function confCol(i){return [S.T.a,S.T.l,'#ffffff',S.T.b][i];}
+function medalSVG(){
+  const pt=(a,R)=>(150+R*Math.cos(a*Math.PI/180)).toFixed(1)+' '+(150+R*Math.sin(a*Math.PI/180)).toFixed(1); let rays='';
+  for(let k=0;k<12;k++) rays+='<path d="M'+[pt(k*30-6,82),pt(k*30+6,82),pt(k*30+8,146),pt(k*30-8,146)].join('L')+'z"/>';
+  const poly=(n,a,b,off)=>Array.from({length:n},(_,k)=>pt(k*360/n+off,k%2?b:a).replace(' ',',')).join(' ');
+  const tw=(x,y,z,d)=>'<path class="tw" style="animation-delay:-'+d+'s" fill="'+S.T.l+'" d="M'+x+' '+(y-z)+'l'+z*.28+' '+z*.72+' '+z*.72+' '+z*.28+' '+(-z*.72)+' '+z*.28+' '+(-z*.28)+' '+z*.72+' '+(-z*.28)+' '+(-z*.72)+' '+(-z*.72)+' '+(-z*.28)+' '+z*.72+' '+(-z*.28)+'z"/>';
+  return '<svg viewBox="0 0 300 300" aria-hidden="true"><g class="ray" fill="'+tint(S.T.header,.16)+'">'+rays+'</g><path d="M112 200 92 282l30-14 20 22 10-76zM188 200l20 82-30-14-20 22-10-76z" fill="'+S.T.b+'"/><polygon points="'+poly(32,82,74,0)+'" fill="'+S.T.a+'"/><circle cx="150" cy="150" r="60" fill="'+S.T.l+'"/><polygon points="'+poly(10,40,18,-90)+'" fill="'+S.T.b+'"/>'+tw(42,76,20,.3)+tw(262,104,24,1.1)+tw(238,34,13,1.7)+tw(34,196,13,.8)+'</svg>';
+}
+function achCard(r){
+  const T=S.T, cols=[[T.header],[T.a],[T.b],[T.l]];
+  return '<div class="ach"><svg class="bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><svg class="bg" aria-hidden="true">'+CONF.map(p=>'<g class="cf" style="animation-duration:'+p.d.toFixed(1)+'s;animation-delay:-'+p.o.toFixed(1)+'s"><svg x="'+p.x.toFixed(1)+'%" y="'+p.y.toFixed(1)+'%" overflow="visible"><rect width="'+(12*p.w).toFixed(0)+'" height="17" rx="2" fill="'+confCol(p.c)+'" transform="rotate('+p.r.toFixed(0)+')"/></svg></g>').join('')+'</svg>'+
+    '<svg class="rdw" viewBox="0 0 600 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110V60C120 20 220 70 340 40S520 30 600 0v110z" fill="var(--shade)" opacity=".55"/><path d="M-10 84C120 84 200 52 330 52S480 26 610 26" fill="none" stroke="var(--a)" stroke-width="13"/><path d="M-10 84C120 84 200 52 330 52S480 26 610 26" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="13 13"/></svg>'+
+    '<div class="sch"><span><img src="'+esc(logoSrc())+'" alt=""></span>'+esc(S.settings.schoolName||'')+'</div>'+
+    '<button type="button" class="medal pop" aria-label="ฉลองอีกครั้ง" onclick="medalPop(this)">'+medalSVG()+'</button><h2>ถึงเส้นชัยแล้ว</h2><div>ประเด็นท้าทาย PA ปีงบประมาณ '+esc(S.settings.fiscalYear||'')+'</div>'+
+    '<div class="in"><div class="nm">'+esc(fullName(r))+'</div><div>'+esc(isAssistRec(r)?rankLabel(r):r.standing==='ไม่มีวิทยฐานะ'?rankLabel(r):r.standing)+' · '+esc(r.group)+'</div><div class="tt">'+esc(r.title)+'</div>'+
+    '<div class="fr">'+EV_DEF.map((d,i)=>'<div><span style="background:'+cols[i][0]+';color:'+inkOn(cols[i][0])+'">'+pic(d.k)+'<em>'+CHECK+'</em></span>'+EV_SHORT[d.k]+'</div>').join('')+'</div></div>'+
+    '<div class="ft">งานประเมินวิทยฐานะฯ · กลุ่มบริหารงานบุคคล</div></div>';
+}
+function medalPop(b){ b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); confetti(); beep(); }
+function achBlock(r,I){
+  if(I.n<4) return '<div class="pbox" style="text-align:center"><h3>อีก '+(4-I.n)+' หัวข้อ จะได้รับการ์ดความสำเร็จ</h3><p>เพิ่มหลักฐานให้ครบ 4 หัวข้อ แล้วกลับมารับการ์ดได้ที่นี่</p><div style="width:190px;margin:auto;background:var(--header);border-radius:28px;padding:10px;opacity:.5">'+medalSVG()+'</div></div>';
+  return achCard(r)+'<div class="pact" style="justify-content:center"><button type="button" class="btn btn-pri" onclick="saveAch()">🖼️ บันทึกการ์ดเป็นรูปภาพ</button><button type="button" class="btn btn-sec" onclick="printMine()">🖨️ พิมพ์รายงาน A4</button></div>';
+}
+async function saveAch(){
+  openModal('<h3>การ์ดความสำเร็จ</h3><div id="rcBox"><p class="sub">กำลังสร้างรูป…</p></div><div class="mact"><button class="btn btn-pri" onclick="closeModal()">ปิด</button></div>');
+  try{ await document.fonts.load('800 40px Kanit','ก'); await document.fonts.load('700 30px Sarabun','ก'); }catch(e){}
+  const r=S.editRec,T=S.T,st=S.settings,W=1080,H=1500,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const rr=(x,y,w,h,q)=>{c.beginPath();c.moveTo(x+q,y);c.arcTo(x+w,y,x+w,y+h,q);c.arcTo(x+w,y+h,x,y+h,q);c.arcTo(x,y+h,x,y,q);c.arcTo(x,y,x+w,y,q);c.closePath();};
+  const hi=inkOn(T.header); c.fillStyle=T.header;c.fillRect(0,0,W,H);
+  c.save();c.translate(0,H-250);c.scale(1.8,2.28);c.globalAlpha=.55;c.fillStyle=shade(T.header,.4);c.fill(new Path2D('M0 110V60C120 20 220 70 340 40S520 30 600 0v110z'));c.globalAlpha=1;
+  const rd=new Path2D('M-10 84C120 84 200 52 330 52S480 26 610 26');c.strokeStyle=T.a;c.lineWidth=11;c.stroke(rd);c.strokeStyle='#fff';c.lineWidth=2;c.setLineDash([12,12]);c.stroke(rd);c.restore();
+  CONF.forEach((p,i)=>{if(i%5===0) return;c.save();c.translate(p.x/100*W,p.y/100*H);c.rotate(p.r*Math.PI/180);c.fillStyle=confCol(p.c);c.fillRect(0,0,20*p.w,28);c.restore();});
+  const im=u=>new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=u;});
+  const med=await im('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(medalSVG().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" '))), lg=await im(LOGO);
+  c.textAlign='center';c.font='500 34px Kanit';const sn=st.schoolName||'',sw=c.measureText(sn).width,lx=W/2-sw/2-60;
+  c.fillStyle='#fff';c.beginPath();c.arc(lx,82,46,0,7);c.fill();if(lg){const k=72/lg.naturalHeight;c.drawImage(lg,lx-lg.naturalWidth*k/2,46,lg.naturalWidth*k,72);}
+  c.fillStyle=hi;c.fillText(sn,W/2+20,94);
+  if(med) c.drawImage(med,W/2-195,135,390,390);
+  c.fillStyle=T.pop;c.font='800 104px Kanit';c.fillText('ถึงเส้นชัยแล้ว',W/2,640);
+  c.fillStyle=hi;c.font='400 36px Sarabun';c.fillText('ประเด็นท้าทาย PA ปีงบประมาณ '+(st.fiscalYear||''),W/2,705);
+  c.font='700 34px Sarabun';let ls=wrapTH(c,String(r.title||''),W-280); if(ls.length>4){ls=ls.slice(0,4);ls[3]=ls[3].replace(/.{2}$/,'')+'…';}
+  const ch=400+ls.length*50;c.fillStyle='#fff';rr(80,745,W-160,ch,48);c.fill();
+  c.fillStyle=INK;let ns=58;do{c.font='700 '+ns+'px Kanit';ns-=2;}while(c.measureText(fullName(r)).width>W-240&&ns>30);c.fillText(fullName(r),W/2,828);
+  c.font='400 32px Sarabun';c.fillText((isAssistRec(r)||r.standing==='ไม่มีวิทยฐานะ'?rankLabel(r):r.standing)+' · '+r.group,W/2,882);
+  c.font='700 34px Sarabun';let y=942;ls.forEach(t=>{c.fillText(t,W/2,y);y+=50;});y+=8;
+  EV_DEF.forEach((d,i)=>{const x=80+(W-160)*(i+.5)/4,b=[T.header,T.a,T.b,T.l][i];c.fillStyle=b;rr(x-46,y,92,92,30);c.fill();c.save();c.translate(x-25,y+21);c.scale(2.1,2.1);c.strokeStyle=inkOn(b);c.lineWidth=2;c.lineCap=c.lineJoin='round';c.stroke(new Path2D(PIC[d.k]));c.restore();
+    c.fillStyle='#fff';c.beginPath();c.arc(x+44,y+4,24,0,7);c.fill();c.fillStyle=INK;c.beginPath();c.arc(x+44,y+4,19,0,7);c.fill();c.save();c.translate(x+32,y-8);c.strokeStyle='#fff';c.lineWidth=3.4;c.lineCap=c.lineJoin='round';c.stroke(new Path2D('m5 12.5 4.5 4.5L19 7.5'));c.restore();
+    c.fillStyle=INK;c.font='600 24px Kanit';c.fillText(EV_SHORT[d.k],x,y+134);});
+  c.fillStyle=hi;c.font='400 28px Kanit';c.fillText('งานประเมินวิทยฐานะฯ · กลุ่มบริหารงานบุคคล',W/2,H-28);
+  const url=cv.toDataURL('image/png'),fn='การ์ดความสำเร็จ-'+fullName(r).replace(/\s+/g,'_')+'.png', bx=$('rcBox');
+  if(bx) bx.innerHTML='<img class="rc-prev" src="'+url+'" alt="การ์ดความสำเร็จ"><div class="rc-note">📱 มือถือ: กดค้างที่รูปแล้วเลือก “บันทึกรูปภาพ”<br>💻 คอมพิวเตอร์: <a href="'+url+'" download="'+esc(fn)+'">กดที่นี่เพื่อดาวน์โหลด</a></div>';
+}
+/* ---------- พิมพ์รายบุคคล A4 แนวตั้ง ---------- */
+function printMine(){ printPerson(S.editRec,S.evSrv); }
+function printPerson(r,e){
+  const st=S.settings,row=(a,b)=>b?'<tr><th>'+a+'</th><td>'+b+'</td></tr>':'', fl=x=>((x||{}).files||[]).map(f=>'• '+esc(f.name||f.url)).join('\n'); e=e||{};
+  const m=e.method||{},t=e.tool||{},s=e.result||{},p=e.photo||{}, j=(...a)=>a.filter(Boolean).join('\n');
+  const evs=row('วิธีดำเนินการ',j(esc(m.text),fl(m)))+row('เครื่องมือ / นวัตกรรม',j(esc(t.text),fl(t)))+row('ผลที่เกิดขึ้นจริง',j(s.quant&&'เชิงปริมาณ: '+esc(s.quant),s.qual&&'เชิงคุณภาพ: '+esc(s.qual),fl(s)))+row('ภาพกิจกรรม / ร่องรอย',j(esc(p.text),fl(p)));
+  $('printArea').innerHTML='<div class="pr-head"><img src="'+esc(logoSrc())+'"><h1>'+esc((st.header1||'')+' ปีงบประมาณ '+(st.fiscalYear||''))+'</h1><p>'+esc(st.schoolName||'')+'</p></div><div class="pp"><table>'+
+    row('ชื่อ-สกุล','<b>'+esc(fullName(r))+'</b>')+row('ตำแหน่ง',esc(rankLabel(r))+(isAssistRec(r)?'':' · '+esc(r.standing)))+row('กลุ่มสาระฯ',esc(grpLabel(r)))+row('ระดับที่คาดหวัง',esc(r.level))+row('ประเด็นท้าทาย','<b>'+esc(r.title)+'</b>')+row('ผลลัพธ์ที่คาดหวัง เชิงปริมาณ',esc(r.quant))+row('ผลลัพธ์ที่คาดหวัง เชิงคุณภาพ',esc(r.qual))+'</table>'+
+    (evs?'<h2>ผลการดำเนินงานและหลักฐาน</h2><table>'+evs+'</table>':'')+'</div>';
+  let g=$('pgStyle'); if(!g){g=document.createElement('style');g.id='pgStyle';document.head.appendChild(g);} g.textContent='@page{size:A4 portrait;margin:14mm}';
+  setTimeout(()=>window.print(),300);
+}
+addEventListener('afterprint',()=>{const g=$('pgStyle'); if(g) g.remove();});
+
+/* ---------- รายงาน ผอ.: รายชื่อครูและจุดรายคน ---------- */
+function nk(n){ let s=String(n||'').replace(/[\s\u200b]+/g,''),p; do{p=s;s=s.replace(/^(ว่าที่)?(ร้อยตรี|ร้อยโท|ร้อยเอก|ร\.ต\.|ร\.ท\.|ร\.อ\.)(หญิง)?/,'').replace(/^(นางสาว|น\.ส\.|นาย|นาง|ดร\.)/,'');}while(s!==p); return s.toLowerCase(); }
+function findGroup(x){
+  const f=s=>String(s||'').replace(/กลุ่มสาระ(การเรียนรู้|ฯ)?|ฯ|[\s()0-9.คน:]/g,''), t=f(x); if(!t) return '';
+  const G=S.options.groups; let g=G.find(a=>f(a)===t); if(g) return g;
+  g=Object.keys(S.options.subgroups||{}).find(a=>S.options.subgroups[a].some(b=>f(b)===t)); if(g) return g;
+  g=G.find(a=>t.length>=3&&(f(a).indexOf(t)===0||(t.indexOf(f(a))===0&&t.length<f(a).length+8))); return g||'';
+}
+/* อ่านรายชื่อที่วางจาก Excel: 1 คนต่อ 1 บรรทัด (ชื่อ + กลุ่มสาระ) หรือวางชื่อกลุ่มเป็นหัวข้อแล้วตามด้วยรายชื่อ */
+function parseRoster(txt){
+  const out=[],seen={}; let head='';
+  String(txt||'').split(/\r?\n/).forEach(line=>{
+    const c=line.split(/\t|\||,/).map(x=>x.trim().replace(/^\d+[.)]?\s*/,'')).filter(Boolean); if(!c.length) return;
+    let g='',nm=[]; c.forEach(x=>{const f=findGroup(x); if(f&&!g) g=f; else nm.push(x);});
+    if(!nm.length){ if(g) head=g; return; }
+    const name=nm.join(' ').replace(/^(นางสาว|นาย|นาง|ดร\.|ว่าที่ร้อยตรีหญิง|ว่าที่ร้อยตรี)\s+/,'$1'); if(/ชื่อ.*(สกุล|นามสกุล)|กลุ่มสาระ/.test(name)) return;
+    const k=nk(name); if(k.length<3||seen[k]) return; seen[k]=1; out.push({name:name,group:g||head,k:k});
+  }); return out;
+}
+function repStats(){
+  const R=S.records||[], Ro=parseRoster(S.roster), sent={}; R.forEach(r=>sent[nk(r.name)]=r);
+  const miss=Ro.filter(x=>!sent[x.k]), inR={}; Ro.forEach(x=>inR[x.k]=1); const extra=Ro.length?R.filter(r=>!inR[nk(r.name)]):[];
+  const tot=Ro.length?Ro.length+extra.length:Math.max(+S.settings.totalTeachers||0,R.length), E=S.evidence||{};
+  const names=S.options.groups.slice(); R.concat(miss).forEach(x=>{if(names.indexOf(x.group)<0) names.push(x.group);});
+  const G=names.map(g=>{const a=sortedRecords(R.filter(r=>r.group===g)); return {g:g||'ไม่ระบุกลุ่มสาระ',has:a.filter(r=>evHas(E[r.id])),no:a.filter(r=>!evHas(E[r.id])),miss:miss.filter(x=>x.group===g)};}).filter(x=>Ro.length?x.has.length+x.no.length+x.miss.length:S.options.groups.indexOf(x.g)>=0||x.has.length+x.no.length);
+  return {n:R.length,tot,Ro,miss,extra,G,ev:R.filter(r=>evHas(E[r.id])).length,full:R.filter(r=>evDoneN(E[r.id])===4).length};
+}
+function dotRows(X,sel){ const u=evInUse(); return X.G.map((g,i)=>'<'+(sel==null?'div':'button type="button"')+' class="drow'+(sel===i?' on':'')+'"'+(sel==null?'':' onclick="pickDot('+i+')" aria-pressed="'+(sel===i)+'"')+'><span>'+esc(g.g)+'</span><span class="ds">'+
+  g.has.map(r=>'<i class="dt e"'+(sel==null?'':' title="'+esc(fullName(r))+'"')+'></i>').join('')+g.no.map(r=>'<i class="dt s"'+(sel==null?'':' title="'+esc(fullName(r))+'"')+'></i>').join('')+g.miss.map(r=>'<i class="dt m"'+(sel==null?'':' title="'+esc(r.name)+' (ยังไม่ส่ง)"')+'></i>').join('')+
+  '</span><span class="c">'+(g.has.length+g.no.length)+(X.Ro.length?' / '+(g.has.length+g.no.length+g.miss.length):' คน')+'</span></'+(sel==null?'div':'button')+'>').join(''); }
+function dotLegend(X){return '<div class="dleg">'+(evInUse()?'<span><i class="dt e"></i>ส่งหลักฐานแล้ว</span>':'')+'<span><i class="dt s"></i>ส่งประเด็นแล้ว</span>'+(X.Ro.length?'<span><i class="dt m"></i>ยังไม่ส่ง</span>':'')+'</div>';}
+function renderDots(){
+  const X=repStats(), T=S.T, u=evInUse(), rs=document.documentElement.style;
+  rs.setProperty('--dots',tint(T.header,.5)); rs.setProperty('--dotbg',tint(T.header,.88));
+  const tl=(b,n,t)=>'<div style="background:'+b+';color:'+inkOn(b)+'"><b>'+n+'</b>'+t+'</div>', know=X.Ro.length||+S.settings.totalTeachers, left=X.tot-X.n;
+  $('repHero').innerHTML='<div class="wrap"><div class="rh"><div><h1>รายงานผู้อำนวยการ</h1><div class="num">'+X.n+' <small>'+(know?'/ '+X.tot+' คน':'คน')+'</small></div><div>ส่งประเด็นท้าทาย PA ปีงบประมาณ '+esc(S.settings.fiscalYear||'')+' แล้ว</div></div>'+
+    '<div class="tl">'+tl(T.a,u?X.ev:S.records.filter(isLate).length,u?'ส่งหลักฐานแล้ว':'ส่งเลยกำหนด')+tl(T.b,u?X.full:X.G.filter(g=>g.has.length+g.no.length).length,u?'หลักฐานครบ 4 หัวข้อ':'กลุ่มสาระฯ ที่ส่งแล้ว')+tl(T.l,know?left:'–','ยังไม่ส่งประเด็น')+'</div></div></div>';
+  if(S.dotG==null||S.dotG>=X.G.length) S.dotG=-1;
+  const all=S.dotG<0, g=all?{g:'ทุกกลุ่มสาระฯ',miss:X.miss,no:[].concat(...X.G.map(x=>x.no))}:X.G[S.dotG];
+  const nl=(t,a,f)=>'<div class="nmls"><b>'+t+' '+a.length+' คน</b>'+a.map(f).join('')+'</div>';
+  $('dotsWrap').innerHTML='<div class="panel"><h3 class="sec-t bgH">ครูทุกคนในภาพเดียว</h3>'+dotLegend(X)+dotRows(X,S.dotG)+'</div>'+
+    '<aside class="pbox l"><div>กลุ่มที่เลือก</div><h3>'+esc(g.g)+'</h3>'+(all?'<p style="margin:0">กดชื่อกลุ่มสาระฯ เพื่อดูเฉพาะกลุ่ม</p>':'<button type="button" class="lk" style="padding:0;color:inherit" onclick="pickDot(-1)">ดูทุกกลุ่ม</button>')+
+    (X.Ro.length?(g.miss.length?nl('ยังไม่ส่งประเด็น',g.miss,x=>'<div>'+esc(x.name)+'</div>')+'<button type="button" class="pbtn" onclick="copyRemind(0)">คัดลอกข้อความเตือนส่งประเด็น</button>':'<div class="nmls"><b>ส่งประเด็นครบทุกคนแล้ว</b></div>')
+      :'<div class="nmls"><b>ยังไม่มีรายชื่อครูทั้งหมด</b>เพิ่มรายชื่อที่ ผู้ดูแล → ตั้งค่าระบบ เพื่อดูว่าใครยังไม่ส่ง</div>')+
+    (u&&g.no.length?nl('ส่งประเด็นแล้ว แต่ยังไม่มีหลักฐาน',g.no,r=>'<div>'+esc(fullName(r))+'</div>')+'<button type="button" class="pbtn" style="background:var(--header);color:var(--header-ink)" onclick="copyRemind(1)">คัดลอกข้อความเตือนส่งหลักฐาน</button>':'')+
+    (all&&X.extra.length?nl('ส่งแล้วแต่ชื่อไม่ตรงกับรายชื่อ',X.extra,r=>'<div>'+esc(fullName(r))+'</div>')+'<p style="margin:8px 0 0;font-size:var(--fs-sm)">ตรวจตัวสะกดในรายชื่อครูให้ตรงกัน ไม่เช่นนั้นจะนับซ้ำเป็นผู้ที่ยังไม่ส่ง</p>':'')+'</aside>';
+  if($('present')) drawPresent(X);
+}
+function pickDot(i){ S.dotG=i; renderDots(); }
+function copyRemind(ev){
+  const X=repStats(), all=S.dotG<0, g=all?null:X.G[S.dotG], fy=S.settings.fiscalYear||'', dl=ev?S.settings.evDeadline:S.settings.deadline;
+  const L=ev?(all?[].concat(...X.G.map(x=>x.no)):g.no).map(fullName):(all?X.miss:g.miss).map(x=>x.name);
+  copyText('เรียน คุณครู'+(all?'ทุกท่าน':'กลุ่มสาระการเรียนรู้'+g.g)+'\n'+(ev?'ขอเชิญเพิ่มหลักฐานผลการดำเนินงาน ประเด็นท้าทาย PA ปีงบประมาณ '+fy:'ขอเชิญส่งประเด็นท้าทาย PA ปีงบประมาณ '+fy)+(dl?' ภายในวันที่ '+thDateLong(dl):'')+'\n\nท่านที่ระบบยังไม่พบข้อมูล '+L.length+' ท่าน\n'+L.map((x,i)=>(i+1)+'. '+x).join('\n')+'\n\n'+(ev?'เข้าระบบด้วยลิงก์แก้ไขส่วนตัวของท่าน หากไม่มีลิงก์ ขอได้ที่งานประเมินวิทยฐานะฯ':'กรอกข้อมูลได้ที่\n'+S.baseUrl)+'\n\nขอบคุณค่ะ\nงานประเมินวิทยฐานะฯ','คัดลอกข้อความแล้ว วางในกลุ่ม LINE ได้เลย');
+}
+/* ---------- ดูผลงานรายบุคคล ---------- */
+function personView(id){
+  const L=filtered(), i=L.findIndex(x=>x.id===id), r=L[i]||S.records.find(x=>x.id===id); if(!r) return;
+  const e=(S.evidence||{})[id], s=(e&&e.result)||{}, C=(t,a,b)=>'<div class="cmp"><div><b>คาดหวัง '+t+'</b>'+esc(a||'–')+'</div><div class="r"><b>เกิดขึ้นจริง '+t+'</b>'+esc(b||'ยังไม่ได้เพิ่ม')+'</div></div>';
+  let h='<div class="pv-nav"><button class="btn btn-sec btn-sm" '+(i<=0?'disabled style="cursor:default"':'onclick="personView(\''+esc((L[i-1]||{}).id)+'\')"')+'>← ก่อนหน้า</button><span>คนที่ '+(i+1)+' จาก '+L.length+'</span><button class="btn btn-sec btn-sm" '+(i<0||i>=L.length-1?'disabled style="cursor:default"':'onclick="personView(\''+esc((L[i+1]||{}).id)+'\')"')+'>คนถัดไป →</button></div>'+
+    '<h3>'+esc(fullName(r))+lateTag(r)+'</h3><p class="sub">'+esc(rankLabel(r))+(isAssistRec(r)?'':' · '+esc(r.standing))+' · '+esc(grpLabel(r))+'</p>'+
+    '<div class="pc-row">'+tag(lvColor(r.level),'ระดับ: '+esc(r.level))+'</div><div class="pc-title" style="--c:'+gColor(r.group)+'">'+esc(r.title)+'</div>'+C('เชิงปริมาณ',r.quant,s.quant)+C('เชิงคุณภาพ',r.qual,s.qual)+'<div class="evd">';
+  EV_DEF.forEach(d=>{const x=(e||{})[d.k]||{}, tx=d.k==='result'?'':x.text; h+='<h4>'+d.ic+' '+d.t+'</h4>'+(tx?'<div class="txt">'+esc(tx)+'</div>':'')+((x.files||[]).length?'<div class="ev-list">'+x.files.map(f=>'<div class="ev-it"><span class="i">'+fIcon(f)+'</span><a href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.name||f.url)+'</a><small>'+(f.kind==='file'?fSize(f.size):'ลิงก์')+'</small></div>').join('')+'</div>':(tx?'':'<div style="color:var(--ink-2)">'+(d.k==='result'&&(s.quant||s.qual)?'ไม่มีไฟล์แนบ':'ยังไม่ได้เพิ่ม')+'</div>'));});
+  openModal(h+'</div><div class="mact"><button class="btn btn-sec" onclick="closeModal()">ปิด</button><button class="btn btn-pri" onclick="printPerson(S.records.find(x=>x.id===\''+esc(id)+'\'),(S.evidence||{})[\''+esc(id)+'\'])">🖨️ พิมพ์รายบุคคล A4</button></div>',true);
+}
+/* ---------- ดาวน์โหลด Excel ---------- */
+function loadXlsx(){ return window.XLSX?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s);}); }
+function xlsRows(){
+  const f=x=>((x||{}).files||[]).map(a=>(a.name||'')+' '+a.url).join('\n');
+  return [['ที่','ชื่อ-สกุล','อันดับ','วิทยฐานะ','กลุ่มสาระฯ','กลุ่มย่อย','ระดับที่คาดหวัง','ประเด็นท้าทาย','คาดหวัง เชิงปริมาณ','คาดหวัง เชิงคุณภาพ','ส่งเมื่อ','ส่งเลยกำหนด','หลักฐาน (จาก 4 หัวข้อ)','วิธีดำเนินการ','เครื่องมือ/นวัตกรรม','ผลจริง เชิงปริมาณ','ผลจริง เชิงคุณภาพ','ไฟล์และลิงก์']].concat(
+    sortedRecords(S.records).map((r,i)=>{const e=(S.evidence||{})[r.id]||{},s=e.result||{};return [i+1,fullName(r),rankLabel(r),isAssistRec(r)?'':r.standing,r.group,r.subgroup||'',r.level,r.title,r.quant||'',r.qual||'',thDate(r.created),isLate(r)?'ใช่':'',evDoneN(e),(e.method||{}).text||'',(e.tool||{}).text||'',s.quant||'',s.qual||'',[f(e.method),f(e.tool),f(s),f(e.photo)].filter(Boolean).join('\n')];}));
+}
+async function downloadXls(b){
+  const o=b.innerHTML; b.disabled=true; b.innerHTML='<span class="spin-i"></span> กำลังสร้างไฟล์';
+  const fn='ประเด็นท้าทาย PA '+(S.settings.fiscalYear||'');
+  try{ await loadXlsx(); const X=repStats(), wb=XLSX.utils.book_new(), a=XLSX.utils.aoa_to_sheet(xlsRows()); a['!cols']=[5,26,14,20,28,16,18,50,50,50,18,12,12,40,40,40,40,50].map(w=>({wch:w})); XLSX.utils.book_append_sheet(wb,a,'ส่งแล้ว');
+    if(X.miss.length){const m=XLSX.utils.aoa_to_sheet([['ที่','ชื่อ-สกุล','กลุ่มสาระฯ']].concat(X.miss.map((x,i)=>[i+1,x.name,x.group])));m['!cols']=[{wch:5},{wch:30},{wch:32}];XLSX.utils.book_append_sheet(wb,m,'ยังไม่ส่ง');}
+    XLSX.writeFile(wb,fn+'.xlsx'); toast('ดาวน์โหลดไฟล์ Excel แล้ว');
+  }catch(e){ /* โหลดตัวสร้าง Excel ไม่ได้ → ใช้ CSV ที่ Excel เปิดได้แทน */
+    const q=v=>'"'+String(v==null?'':v).replace(/^([=+\-@])/,"'$1").replace(/"/g,'""')+'"', u=URL.createObjectURL(new Blob(['\ufeff'+xlsRows().map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'})), l=document.createElement('a'); l.href=u;l.download=fn+'.csv';l.click();setTimeout(()=>URL.revokeObjectURL(u),5000); toast('ดาวน์โหลดเป็นไฟล์ CSV แล้ว เปิดด้วย Excel ได้'); }
+  b.disabled=false; b.innerHTML=o;
+}
+/* ---------- โหมดนำเสนอ (ไม่แสดงรายชื่อครู) ---------- */
+function present(){ const d=document.createElement('div'); d.id='present'; document.body.appendChild(d); document.body.style.overflow='hidden'; drawPresent(repStats()); try{const p=d.requestFullscreen&&d.requestFullscreen(); if(p&&p.catch) p.catch(()=>{});}catch(e){} }
+function presentOff(){ const d=$('present'); if(!d) return; d.remove(); document.body.style.overflow=''; if(document.fullscreenElement) document.exitFullscreen(); }
+function drawPresent(X){
+  const know=X.Ro.length||+S.settings.totalTeachers, pct=know&&X.tot?Math.round(X.n/X.tot*100):0;
+  $('present').innerHTML='<button class="hbtn x" onclick="presentOff()">✕ ปิด</button><h1>ประเด็นท้าทาย PA ปีงบประมาณ '+esc(S.settings.fiscalYear||'')+'</h1><div class="bd"><div><div class="num">'+X.n+'</div><div class="of">'+(know?'จาก '+X.tot+' คน ส่งแล้ว ร้อยละ '+pct:'คน ส่งประเด็นแล้ว')+'</div>'+(know?'<div class="bar"><i style="width:'+pct+'%"></i></div>':'')+(evInUse()?'<div class="of">ส่งหลักฐานแล้ว '+X.ev+' คน</div>':'')+'</div><div class="gs">'+dotLegend(X)+dotRows(X,null)+'</div></div><div>ข้อมูลล่าสุด '+thDate(S.lastFetch)+' · อัปเดตอัตโนมัติ</div>';
+}
+document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement) presentOff(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') presentOff(); });
+/* ---------- ตั้งค่า: รายชื่อครู ---------- */
+function rosterNote(){
+  const t=$('s_roster'); if(!t) return; const R=parseRoster(t.value), no=R.filter(x=>!x.group);
+  $('rosterInfo').innerHTML=R.length?'อ่านได้ <b>'+R.length+' คน</b>'+(no.length?' · <span style="color:#b3261e">ไม่พบกลุ่มสาระฯ '+no.length+' คน: '+no.slice(0,5).map(x=>esc(x.name)).join(', ')+(no.length>5?' …':'')+'</span>':' · มีกลุ่มสาระฯ ครบทุกคน'):'ยังไม่มีรายชื่อ';
 }
 
 /* ================= CONFETTI ================= */

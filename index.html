@@ -1540,6 +1540,7 @@ async function sendForm(){
   }catch(e){ b.disabled=false; b.innerHTML='ลองส่งอีกครั้ง'; toast(e.message,true); }
 }
 function successModal(title,url,d){
+  url=namedLink(url,d);
   openModal('<div style="text-align:center"><div class="ok-ic">🎉</div><h3 style="padding:0">'+esc(title)+'</h3>'+
     '<p class="sub">ขอบคุณ <b>'+esc(fullName(d))+'</b><br>ข้อมูลถูกบันทึกลงระบบเรียบร้อยแล้ว</p></div>'+
     '<div class="tip">🔗 <b>ลิงก์สำหรับแก้ไขข้อมูลของท่าน</b> — กรุณาคัดลอกเก็บไว้ (หรือบุ๊กมาร์ก) หากต้องการแก้ไขภายหลัง'+
@@ -1948,7 +1949,7 @@ function renderAdmin(tab){
       '<button class="btn btn-sec btn-sm" onclick="admReload()">🔄 โหลดใหม่</button></div>'+
       '<div class="tbl-wrap" style="max-height:60vh"><table class="tbl adm-tbl"><thead><tr><th>รหัส</th><th>ชื่อ-สกุล</th><th>กลุ่มสาระฯ</th><th>ระดับ</th><th>ประเด็นท้าทาย</th><th>ส่งเมื่อ</th><th>จัดการ</th></tr></thead><tbody>'+
       (recs.length?recs.map(r=>'<tr><td>'+esc(r.id)+'</td><td style="white-space:nowrap;font-weight:600">'+esc(fullName(r))+lateTag(r)+'<br><span style="font-weight:400;color:var(--ink-2);font-size:13px">'+esc(rankLabel(r))+(isAssistRec(r)?'':' · '+esc(r.standing))+'</span></td><td>'+esc(grpLabel(r))+'</td><td style="white-space:nowrap">'+esc(r.level)+'</td><td style="min-width:220px">'+esc(r.title)+'</td><td style="white-space:nowrap">'+thDate(r.updated||r.created)+'</td>'+
-        '<td><div class="acts-c"><button class="icon-btn" title="แก้ไข" onclick="admEdit(\''+esc(r.id)+'\')">✏️</button><button class="icon-btn" title="คัดลอกลิงก์แก้ไขของครู" onclick="copyText(\''+esc(r.editUrl)+'\')">🔗</button><button class="icon-btn" title="ลบ" onclick="admDel(\''+esc(r.id)+'\')">🗑️</button></div></td></tr>').join('')
+        '<td><div class="acts-c"><button class="icon-btn" title="แก้ไข" onclick="admEdit(\''+esc(r.id)+'\')">✏️</button><button class="icon-btn" title="คัดลอกลิงก์แก้ไขของครู" onclick="copyText(\''+esc(namedLink(r.editUrl,r))+'\')">🔗</button><button class="icon-btn" title="ลบ" onclick="admDel(\''+esc(r.id)+'\')">🗑️</button></div></td></tr>').join('')
         :'<tr><td colspan="7" class="empty">ยังไม่มีข้อมูล</td></tr>')+
       '</tbody></table></div><p style="font-size:13px;color:var(--ink-2);margin-top:8px;font-family:Kanit">🔗 = คัดลอกลิงก์แก้ไขส่วนตัวของครูคนนั้น เพื่อส่งให้ครูกรณีลืมลิงก์</p>';
   }else{
@@ -2417,6 +2418,13 @@ function rosterNote(){
   $('rosterInfo').innerHTML=R.length?'อ่านได้ <b>'+R.length+' คน</b>'+(no.length?' · <span style="color:#b3261e">ไม่พบกลุ่มสาระฯ '+no.length+' คน: '+no.slice(0,5).map(x=>esc(x.name)).join(', ')+(no.length>5?' …':'')+'</span>':' · มีกลุ่มสาระฯ ครบทุกคน'):'ยังไม่มีรายชื่อ';
 }
 
+
+/* ต่อท้ายลิงก์ส่วนตัวด้วยชื่อ-นามสกุล ให้รู้ว่าลิงก์ของใคร (ระบบอ่านเฉพาะรหัส ?edit=) */
+function namedLink(url,r){
+  const n=String((r&&r.name)||'').replace(/[&#?%=+'"<>\\\/]/g,' ').trim().replace(/\s+/g,'-');
+  url=String(url||'').split('&ครู=')[0];
+  return url&&n?url+'&ครู='+n:url;
+}
 /* ================= CONFETTI ================= */
 function confetti(){
   const cv=$('confetti'),ctx=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
